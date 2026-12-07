@@ -43,14 +43,18 @@ test("¿Lo compro? da un veredicto sin guardar la prenda", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Armario");
   await page.getByRole("button", { name: "¿Lo compro?" }).click();
-  await expect(page.getByRole("heading", { name: "Deseos" })).toBeVisible();
-  await expect(page.locator("#w-filter").getByText("Layering")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Inspiración" })).toBeVisible();
+  await expect(
+    page.getByRole("radiogroup", { name: "Sección" }).getByRole("radio", { name: "¿Lo compro?" })
+  ).toBeChecked();
   const form = page.locator("#a-form");
   await form.getByLabel("Tipo").fill("blusa");
   await form.getByLabel("Color principal").fill("#7a8fa6");
   await form.getByRole("button", { name: "Analizar" }).click();
   await expect(page.locator("#a-verd")).toContainText(/Cómprala|Piénsatelo|Mejor no/);
   await form.getByRole("button", { name: "Cancelar" }).click();
+  await page.getByRole("radiogroup", { name: "Sección" }).getByText("Me falta").click();
+  await expect(page.locator("#w-filter").getByText("Layering")).toBeVisible();
   await pestana(page, "Armario");
   await expect(page.locator("#a-grid").getByRole("button")).toHaveCount(11);
 });

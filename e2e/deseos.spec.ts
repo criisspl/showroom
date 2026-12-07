@@ -3,7 +3,7 @@ import { abreConArmario, pestana } from "./ayuda.ts";
 
 test("marcar «La quiero» lo lleva a Mi lista y se puede quitar", async ({ page }) => {
   await abreConArmario(page);
-  await pestana(page, "Deseos");
+  await pestana(page, "Inspiración");
   const lista = page.locator("#w-list");
   const primera = lista.locator("li.w-item").first();
   const nombre = await primera.getByRole("heading").innerText();
@@ -20,7 +20,7 @@ test("marcar «La quiero» lo lleva a Mi lista y se puede quitar", async ({ page
 
 test("añadir una prenda propia pide nombre y la deja en Mi lista", async ({ page }) => {
   await abreConArmario(page);
-  await pestana(page, "Deseos");
+  await pestana(page, "Inspiración");
   const form = page.locator("#w-own");
   await form.getByRole("button", { name: "Añadir a mi lista" }).click();
   await expect(form).toContainText("Escribe qué prenda es.");
@@ -37,7 +37,7 @@ test("añadir una prenda propia pide nombre y la deja en Mi lista", async ({ pag
 
 test("el filtro cambia las prendas y los círculos de color cambian el tono", async ({ page }) => {
   await abreConArmario(page);
-  await pestana(page, "Deseos");
+  await pestana(page, "Inspiración");
   const lista = page.locator("#w-list");
   const antes = await lista.locator("li.w-item").count();
   await page.locator("#w-filter").getByText("Todo", { exact: true }).click();
@@ -54,10 +54,28 @@ test("el filtro cambia las prendas y los círculos de color cambian el tono", as
 
 test("«Ya la tengo» abre el formulario del armario con la prenda rellena", async ({ page }) => {
   await abreConArmario(page);
-  await pestana(page, "Deseos");
+  await pestana(page, "Inspiración");
   const primera = page.locator("#w-list li.w-item").first();
   const nombre = await primera.getByRole("heading").innerText();
   await primera.getByRole("button", { name: "Ya la tengo" }).click();
   await expect(page.locator("#tab-armario")).toBeVisible();
   await expect(page.locator("#tab-armario input[type=text]").first()).toHaveValue(nombre);
+});
+
+test("Inspiración separa lo que falta, tus referencias y «¿Lo compro?»", async ({ page }) => {
+  await abreConArmario(page);
+  await pestana(page, "Inspiración");
+  const secciones = page.getByRole("radiogroup", { name: "Sección" });
+  await expect(page.locator("#w-list")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Referencias de gusto" }).first()).toBeHidden();
+
+  await secciones.getByText("Referencias").click();
+  await expect(
+    page.locator("#w-sec-refs").getByRole("region", { name: "Referencias de gusto" })
+  ).toBeVisible();
+  await expect(page.locator("#w-list")).toBeHidden();
+
+  await secciones.getByText("¿Lo compro?").click();
+  await expect(page.getByRole("button", { name: "¿Lo compro?" })).toBeVisible();
+  await expect(page.locator("#w-sec-refs")).toBeHidden();
 });
