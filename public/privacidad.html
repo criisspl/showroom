@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Política de privacidad · Armario</title>
+    <meta name="description" content="Qué datos usa Armario, dónde se guardan y cuáles salen de tu móvil." />
+    <meta name="theme-color" content="#E3E4CF" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./privacidad.css" />
+  </head>
+  <body>
+    <main>
+      <p class="volver"><a href="./">← Volver a Armario</a></p>
+      <h1>Política de privacidad</h1>
+      <p class="fecha">Última actualización: 7 de diciembre de 2026</p>
+
+      <p class="resumen">
+        <strong>En corto:</strong> tus datos se quedan en tu móvil. Armario no tiene cuentas ni base de datos,
+        y nadie más puede verlos, tampoco quien publica la app. Solo sale algo de tu móvil si tú pides usar la
+        IA, y la app te pide permiso antes.
+      </p>
+
+      <h2>Qué datos usa la app</h2>
+      <ul>
+        <li>Tu perfil: el resultado de tu análisis de color, cuerpo y estética, y las respuestas que das.</li>
+        <li>Tus medidas y tu estatura, si decides ponerlas.</li>
+        <li>Las fotos que subes: selfies para el análisis y fotos de tu ropa.</li>
+        <li>Tu armario, tus outfits, tus valoraciones, tus deseos y tu historial.</li>
+        <li>Tus ajustes, incluida una clave de IA propia si la pones.</li>
+      </ul>
+
+      <h2>Dónde se guardan</h2>
+      <p>
+        Todo se guarda solo en tu dispositivo, en el almacenamiento del navegador o de la app (IndexedDB). No
+        se envía a ningún servidor de Armario ni se comparte con nadie. Si pones una clave de IA propia, se
+        guarda cifrada con tu contraseña.
+      </p>
+      <p>
+        Puedes descargar una copia de seguridad (un fichero <code>.armario.json</code>) desde Ajustes. Ese
+        fichero queda donde tú lo guardes y es tu responsabilidad.
+      </p>
+
+      <h2>Cuándo sale algo de tu móvil</h2>
+      <p>
+        El análisis básico se hace en el propio móvil, sin internet. Solo se envían datos fuera si usas una
+        función con IA (el análisis completo, rellenar una prenda a partir de su foto o «¿Lo compro?»). Antes,
+        la app te avisa y te pide permiso. Lo que se envía son las fotos y el texto necesarios para esa
+        petición, nada más.
+      </p>
+      <ul>
+        <li>
+          <strong>Con la IA de la app:</strong> la petición pasa por el servidor de Armario en Cloudflare, que
+          solo hace de intermediario y no guarda nada, y llega a
+          <a href="https://groq.com/privacy-policy/" rel="noopener">Groq</a> (Estados Unidos). Si Groq está
+          saturado, se usa
+          <a href="https://legal.mistral.ai/terms/privacy-policy" rel="noopener">Mistral AI</a> (Francia).
+          Cada servicio trata los datos según su propia política.
+        </li>
+        <li>
+          <strong>Con tu propia clave:</strong> la petición va directamente desde tu móvil al servicio que
+          hayas elegido en Ajustes, con las condiciones de ese servicio.
+        </li>
+      </ul>
+      <p>
+        La base legal es tu consentimiento, que das cada vez que aceptas el aviso. Si no lo das, la IA no se
+        usa y el resto de la app funciona igual.
+      </p>
+
+      <h2>Datos técnicos de conexión</h2>
+      <p>
+        La app se sirve desde
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>. Como cualquier web,
+        Cloudflare recibe datos técnicos de la conexión, como la dirección IP, para servir la app, protegerla
+        de abusos y aplicar el límite de uso de la IA (unas pocas peticiones por minuto). Esos registros
+        técnicos se guardan poco tiempo y no incluyen tus fotos ni tu perfil. Armario no usa cookies,
+        analítica, publicidad ni rastreadores, ni carga fuentes o scripts de terceros.
+      </p>
+
+      <h2>Tus derechos</h2>
+      <p>
+        Como tus datos están en tu dispositivo, los controlas tú directamente: puedes verlos, cambiarlos,
+        exportarlos (Ajustes → Descargar copia) y borrarlos (Ajustes → Borrar todo, o desinstalando la app).
+        Quien publica Armario no tiene ninguna copia, así que no puede verlos ni recuperarlos.
+      </p>
+      <p>
+        Si crees que algo no se ha hecho bien, puedes reclamar ante la
+        <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.
+      </p>
+
+      <h2>Menores</h2>
+      <p>Armario no está pensada para menores de 14 años.</p>
+
+      <h2>Cambios y contacto</h2>
+      <p>
+        Si esta política cambia, se actualizará esta página y su fecha. Para cualquier duda, escribe al correo
+        de contacto que aparece en la ficha de Armario en Google Play.
+      </p>
+    </main>
+  </body>
+</html>

@@ -146,3 +146,15 @@ test("Ajustes avisa de que todavía no hay otro almacenamiento al que copiar los
   await expect(page.locator("#s-migra-nada")).toContainText("Todavía no hay otro almacenamiento disponible");
   await expect(page.getByRole("button", { name: "Copiar", exact: true })).toHaveCount(0);
 });
+
+test("Ajustes enlaza la política de privacidad, que se ve sin errores de CSP", async ({ page }) => {
+  const avisos: string[] = [];
+  page.on("console", (m) => {
+    if (/content security policy/i.test(m.text())) avisos.push(m.text());
+  });
+  await irAAjustes(page);
+  await page.getByRole("link", { name: "Política de privacidad" }).click();
+  await expect(page.getByRole("heading", { name: "Política de privacidad", level: 1 })).toBeVisible();
+  await expect(page.getByText("tus datos se quedan en tu móvil")).toBeVisible();
+  expect(avisos).toEqual([]);
+});

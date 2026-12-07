@@ -75,4 +75,5 @@
 <CambiarAlmacen />
 <p class="a-note" style="margin-top: 18px">
   Proyecto de código abierto. Las recomendaciones son orientativas y no sustituyen a una asesora profesional.
+  <a href="./privacidad.html">Política de privacidad</a>
 </p>
