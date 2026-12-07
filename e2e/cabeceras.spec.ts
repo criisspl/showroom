@@ -23,6 +23,7 @@ test("la CSP no bloquea nada al recorrer la app", async ({ page }) => {
     )
   );
   await abreConArmario(page);
-  for (const nombre of ["Armario", "Deseos", "Historial", "Análisis", "Hoy"]) await pestana(page, nombre);
+  for (const nombre of ["Armario", "Inspiración", "Historial", "Análisis", "Hoy"])
+    await pestana(page, nombre);
   expect(avisos).toEqual([]);
 });

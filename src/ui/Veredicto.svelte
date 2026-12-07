@@ -52,7 +52,7 @@
         foto: f ? f.foto : null,
         mini: f ? f.mini : null
       });
-      msg = auto ? "La he añadido a tu lista de Deseos." : "Añadida a tu lista de Deseos.";
+      msg = auto ? "La he añadido a Mi lista, en Inspiración." : "Añadida a Mi lista, en Inspiración.";
       anadida = true;
       app.ui.wfil = "mia";
       repinta("deseos");

@@ -2092,3 +2092,108 @@ body {
     break-inside: avoid;
   }
 }
+
+/* Hoy: resumen del día, accesos a los modos y espejo plegado. Subpestañas de Inspiración e Historial */
+.h-dia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+}
+.h-dia small {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--card-soft);
+}
+.h-dia b {
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+.h-dia .a-btn {
+  font-size: 0.84rem;
+  padding: 8px 14px;
+}
+.h-main {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.h-main .a-btn {
+  width: 100%;
+  font-size: 1.02rem;
+  padding: 14px 18px;
+}
+.h-modos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (min-width: 700px) {
+  .h-modos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.h-modos button {
+  font: inherit;
+  text-align: left;
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--card);
+  color: var(--card-ink);
+  cursor: pointer;
+}
+.h-modos b {
+  font-size: 0.9rem;
+}
+.h-modos span {
+  font-size: 0.76rem;
+  color: var(--card-soft);
+  line-height: 1.2;
+}
+.h-volver {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--ink);
+  cursor: pointer;
+  justify-self: start;
+  margin-top: 10px;
+}
+.h-esp {
+  margin-top: 18px;
+}
+.h-esp > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 0;
+  min-height: 44px;
+}
+.h-sub {
+  margin: 4px 0 14px;
+}
+
+/* Pantallas estrechas: cinco pestañas con «Inspiración», la más larga. Cada una ocupa lo que mide su nombre */
+@media (max-width: 400px) {
+  .a-tabs .in {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
+  .a-tabs button {
+    font-size: 0.68rem;
+    padding: 12px 6px;
+  }
+}

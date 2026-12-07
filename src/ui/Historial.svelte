@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { SUB_HISTORIAL } from "../lib/secciones.ts";
+  import { seccion } from "./secciones.svelte.ts";
+  import Subpestanas from "./Subpestanas.svelte";
   // Pestaña Historial: lo que te has puesto, lo guardado, lo que la app ha aprendido y las altas.
   import { untrack } from "svelte";
   import { SvelteSet } from "svelte/reactivity";
@@ -116,56 +119,71 @@
   {/each}
 </ul>
 
-<h2 class="a-h2">Outfits que te has puesto</h2>
-<ul class="a-log" id="a-usos">
-  {#each datos.puestos as o (o.id)}
-    {@render fila(o, "uso")}
-  {:else}
-    <li class="a-empty">Cuando pulses «Me lo pongo hoy» en un outfit, aparecerá aquí con su fecha.</li>
-  {/each}
-</ul>
+<Subpestanas
+  nombre="Qué ver"
+  id="h-sub"
+  items={SUB_HISTORIAL}
+  actual={seccion.historial}
+  elige={(v) => (seccion.historial = v)}
+/>
+<section class="h-sec" id="h-sec-usos" hidden={seccion.historial !== "usos"}>
+  <h2 class="a-h2">Outfits que te has puesto</h2>
+  <ul class="a-log" id="a-usos">
+    {#each datos.puestos as o (o.id)}
+      {@render fila(o, "uso")}
+    {:else}
+      <li class="a-empty">Cuando pulses «Me lo pongo hoy» en un outfit, aparecerá aquí con su fecha.</li>
+    {/each}
+  </ul>
+</section>
 
-<h2 class="a-h2">Guardados</h2>
-<ul class="a-log" id="a-favs">
-  {#each datos.guardados as o (o.id)}
-    {@render fila(o, "fav")}
-  {:else}
-    <li class="a-empty">Aquí se quedan los outfits que guardes para otro día.</li>
-  {/each}
-</ul>
+<section class="h-sec" id="h-sec-favs" hidden={seccion.historial !== "favs"}>
+  <h2 class="a-h2">Guardados</h2>
+  <ul class="a-log" id="a-favs">
+    {#each datos.guardados as o (o.id)}
+      {@render fila(o, "fav")}
+    {:else}
+      <li class="a-empty">Aquí se quedan los outfits que guardes para otro día.</li>
+    {/each}
+  </ul>
+</section>
 
-<h2 class="a-h2">Tus valoraciones</h2>
-<div id="a-votos">
-  {#if datos.aprendizaje}
-    {@render lista(datos.aprendizaje.cifras)}
-    {#if datos.aprendizaje.frases.length}
-      <p class="a-month">Lo que voy aprendiendo</p>
-      <ul class="chips">
-        {#each datos.aprendizaje.frases as f (f)}<li>{f}</li>{/each}
-      </ul>
+<section class="h-sec" id="h-sec-votos" hidden={seccion.historial !== "votos"}>
+  <h2 class="a-h2">Tus valoraciones</h2>
+  <div id="a-votos">
+    {#if datos.aprendizaje}
+      {@render lista(datos.aprendizaje.cifras)}
+      {#if datos.aprendizaje.frases.length}
+        <p class="a-month">Lo que voy aprendiendo</p>
+        <ul class="chips">
+          {#each datos.aprendizaje.frases as f (f)}<li>{f}</li>{/each}
+        </ul>
+      {/if}
+      <div class="a-row" style:margin-top="12px">
+        <button type="button" class="a-btn ghost" disabled={borrando} onclick={borraValoraciones}>
+          {armados.has("votos") ? "Pulsa otra vez para borrarlas todas" : "Borrar valoraciones"}
+        </button>
+      </div>
+    {:else}
+      <p class="a-note">Cuando valores un outfit con «Sí» o «No», lo que aprenda de ti aparecerá aquí.</p>
     {/if}
-    <div class="a-row" style:margin-top="12px">
-      <button type="button" class="a-btn ghost" disabled={borrando} onclick={borraValoraciones}>
-        {armados.has("votos") ? "Pulsa otra vez para borrarlas todas" : "Borrar valoraciones"}
-      </button>
-    </div>
-  {:else}
-    <p class="a-note">Cuando valores un outfit con «Sí» o «No», lo que aprenda de ti aparecerá aquí.</p>
-  {/if}
-</div>
+  </div>
+</section>
 
-<h2 class="a-h2">Altas en el armario</h2>
-<div id="a-altas">
-  {#each datos.altas as mes (mes.titulo)}
-    <p class="a-month">{mes.titulo}</p>
-    <ul class="a-mini">
-      {#each mes.prendas as p (p.id)}
-        <li class={p.activa === false ? "off" : ""}>
-          <Miniatura {p} /><span>{p.nombre + (p.activa === false ? " (retirada)" : "")}</span>
-        </li>
-      {/each}
-    </ul>
-  {:else}
-    <p class="a-note">Cada prenda que subas quedará aquí con su fecha de alta.</p>
-  {/each}
-</div>
+<section class="h-sec" id="h-sec-altas" hidden={seccion.historial !== "altas"}>
+  <h2 class="a-h2">Altas en el armario</h2>
+  <div id="a-altas">
+    {#each datos.altas as mes (mes.titulo)}
+      <p class="a-month">{mes.titulo}</p>
+      <ul class="a-mini">
+        {#each mes.prendas as p (p.id)}
+          <li class={p.activa === false ? "off" : ""}>
+            <Miniatura {p} /><span>{p.nombre + (p.activa === false ? " (retirada)" : "")}</span>
+          </li>
+        {/each}
+      </ul>
+    {:else}
+      <p class="a-note">Cada prenda que subas quedará aquí con su fecha de alta.</p>
+    {/each}
+  </div>
+</section>

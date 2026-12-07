@@ -1,10 +1,17 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { abreConArmario, pestana } from "./ayuda.ts";
+
+/** Entra en uno de los accesos de Hoy (Con una prenda, Lo monto yo…). */
+const modo = (page: Page, nombre: string) =>
+  page
+    .getByRole("group", { name: "Otras formas de montar el look" })
+    .getByRole("button", { name: nombre })
+    .click();
 
 test("propone tres looks con prendas del armario", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
-  await page.getByRole("button", { name: "Montar outfits" }).click();
+  await page.getByRole("button", { name: "Propónme looks" }).click();
   const looks = page.locator("#a-out article.a-fit");
   await expect(looks).toHaveCount(3);
   await expect(looks.first()).toContainText(/Opción 1/i);
@@ -13,7 +20,7 @@ test("propone tres looks con prendas del armario", async ({ page }) => {
 test("lo que te pones y lo que valoras queda en el historial", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
-  await page.getByRole("button", { name: "Montar outfits" }).click();
+  await page.getByRole("button", { name: "Propónme looks" }).click();
   const look = page.locator("#a-out article.a-fit").first();
   await look.getByRole("button", { name: "Me lo pongo hoy" }).click();
   await expect(look.getByRole("button", { name: "Anotado en tu historial" })).toBeVisible();
@@ -29,7 +36,7 @@ test("lo que te pones y lo que valoras queda en el historial", async ({ page }) 
 test("«Lo monto yo» juzga un look elegido a mano", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
-  await page.getByRole("radiogroup", { name: "Modo" }).getByText("Lo monto yo").click();
+  await modo(page, "Lo monto yo");
   const elige = page.locator("#a-yo-pick");
   await elige.getByText("Blusa fluida azul grisáceo").click();
   await elige.getByText("Pantalón de pinzas marino").click();
@@ -38,11 +45,11 @@ test("«Lo monto yo» juzga un look elegido a mano", async ({ page }) => {
   await expect(page.locator("#a-yo-out")).toContainText(/¡Pega!|Pega, con algún retoque|No pega/);
 });
 
-test("«Lo monto yo» trae el espejo de 30 segundos", async ({ page }) => {
+test("el espejo de 30 segundos está plegado hasta abrirlo", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
   await expect(page.getByRole("region", { name: "Espejo, 30 segundos" })).toBeHidden();
-  await page.getByRole("radiogroup", { name: "Modo" }).getByText("Lo monto yo").click();
+  await page.getByText("Antes de salir: espejo, 30 segundos").click();
   const espejo = page.getByRole("region", { name: "Espejo, 30 segundos" });
   await expect(espejo.getByRole("checkbox")).toHaveCount(5);
   await expect(espejo).toContainText("Marca lo que cumple el look.");
@@ -56,7 +63,7 @@ test("«Lo monto yo» trae el espejo de 30 segundos", async ({ page }) => {
 test("cada look despliega el maquillaje para esa ropa", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
-  await page.getByRole("button", { name: "Montar outfits" }).click();
+  await page.getByRole("button", { name: "Propónme looks" }).click();
   const look = page.locator("#a-out article.a-fit").first();
   const boton = look.getByRole("button", { name: "Maquillaje para este look" });
   await expect(boton).toHaveAttribute("aria-expanded", "false");
@@ -69,10 +76,10 @@ test("cada look despliega el maquillaje para esa ropa", async ({ page }) => {
   await expect(look.getByText("Piel", { exact: true })).toBeHidden();
 });
 
-test("«Con estas prendas» monta alrededor de varias y sugiere qué añadir", async ({ page }) => {
+test("«Con una prenda» monta alrededor de varias y sugiere qué añadir", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
-  await page.getByRole("radiogroup", { name: "Modo" }).getByText("Con estas prendas").click();
+  await modo(page, "Con una prenda");
   const elige = page.locator("#a-ancla-pick");
   await expect(elige).toContainText("Elige una o varias prendas");
   await elige.getByText("Blusa fluida azul grisáceo").click();
@@ -95,16 +102,19 @@ test("«Con estas prendas» monta alrededor de varias y sugiere qué añadir", a
   await expect(elige).toContainText("Ojo: Vestido camisero lavanda se quita");
 });
 
-test("«Referencias» muestra tus looks de gusto y monta outfits desde Hoy", async ({ page }) => {
+test("«Como mis referencias» monta outfits y lleva a subir referencias", async ({ page }) => {
   await abreConArmario(page);
   await pestana(page, "Hoy");
-  await page.getByRole("radiogroup", { name: "Modo" }).getByText("Referencias").click();
+  await modo(page, "Como mis referencias");
   const tarjeta = page.locator("#a-refs");
-  await expect(tarjeta).toContainText("Sube capturas de looks que te gusten");
-  await expect(tarjeta.getByText("Añadir referencias")).toBeVisible();
+  await expect(tarjeta).toContainText("inspirados en las fotos de looks que te gustan");
   await expect(page.locator("#a-prop-row")).toBeHidden();
   await tarjeta.getByRole("button", { name: "Looks como mis referencias" }).click();
   await expect(page.locator("#a-out article.a-fit").first()).toBeVisible();
+  await tarjeta.getByRole("button", { name: "Ver o subir referencias" }).click();
+  await expect(
+    page.locator("#w-sec-refs").getByRole("region", { name: "Referencias de gusto" })
+  ).toBeVisible();
 });
 
 test("«Pedir a la IA» no envía nada hasta aceptar el aviso", async ({ page }) => {
@@ -131,4 +141,22 @@ test("«Pedir a la IA» no envía nada hasta aceptar el aviso", async ({ page })
   await permiso.getByRole("button", { name: "Sí, enviarlos" }).click();
   await expect.poll(() => envios.length).toBe(1);
   expect(envios[0]).toContain("Su armario");
+});
+
+test("«Tu día» resume el plan y pliega los controles", async ({ page }) => {
+  await abreConArmario(page);
+  await pestana(page, "Hoy");
+  const cambiar = page.getByRole("button", { name: "Cambiar" });
+  await expect(cambiar).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#a-ctl")).toBeHidden();
+  await cambiar.click();
+  await page.locator("#a-ctl").getByText("Llueve").click();
+  await expect(page.locator("#h-dia-t")).toContainText("con lluvia");
+  await page.getByRole("button", { name: "Listo" }).click();
+  await expect(page.locator("#a-ctl")).toBeHidden();
+
+  await modo(page, "Foto de un look");
+  await expect(page.locator("#a-prop-row")).toBeHidden();
+  await page.getByRole("button", { name: "← Volver" }).click();
+  await expect(page.getByRole("button", { name: "Propónme looks" })).toBeVisible();
 });

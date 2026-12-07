@@ -12,7 +12,7 @@
     textoVacio,
     tiraDeColores
   } from "../lib/armariovista.ts";
-  import { ver } from "./comun.js";
+  import { verInspiracion } from "./secciones.svelte.ts";
   import { cambios } from "./puente.svelte.ts";
   import { abreForm, form } from "./formPrenda.svelte.ts";
   import FormPrenda from "./FormPrenda.svelte";
@@ -50,7 +50,7 @@
   }
 
   function compra() {
-    ver("deseos");
+    verInspiracion("compra");
     abreForm(null, null, "compra");
   }
 </script>
@@ -99,5 +99,7 @@
   {/each}
 </ul>
 <p class="a-foot">
-  <button type="button" class="a-link" onclick={() => ver("deseos")}>Ver qué prendas te faltan</button>
+  <button type="button" class="a-link" onclick={() => verInspiracion("falta")}
+    >Ver qué prendas te faltan</button
+  >
 </p>

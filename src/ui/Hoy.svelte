@@ -4,19 +4,18 @@
   import { BANDAS, ENTORNOS, OCAS, TEMPORADAS } from "../data/constants.ts";
   import { claveDe } from "../lib/engine.ts";
   import { fechaLarga, hoyISO } from "./dom.js";
-  import { MODOS, tarjetaDe, textoSinAncla, textoSinOutfit } from "../lib/hoy.ts";
-  import type { Modo } from "../lib/hoy.ts";
+  import { ACCESOS, resumenDia, tarjetaDe, textoSinAncla, textoSinOutfit } from "../lib/hoy.ts";
   import { avisoEnvio, DATOS_PEDIR_IA } from "../lib/permisoia.ts";
   import { app } from "../state.js";
   import { ver } from "./comun.js";
   import Espejo from "./Espejo.svelte";
-  import Gusto from "./Gusto.svelte";
   import { hoy } from "./hoyEstado.svelte.ts";
   import HoyAncla from "./HoyAncla.svelte";
   import HoyFoto from "./HoyFoto.svelte";
   import HoyTarjeta from "./HoyTarjeta.svelte";
   import HoyYo from "./HoyYo.svelte";
   import { cambios } from "./puente.svelte.ts";
+  import { verInspiracion } from "./secciones.svelte.ts";
 
   const fecha = fechaLarga(hoyISO());
 
@@ -71,6 +70,16 @@
     hoy.scrollA = null;
   });
 
+  // «Tu día»: el resumen siempre a la vista y los controles plegados hasta pulsar «Cambiar»
+  let ctlAbierto = $state(false);
+  let cambiar: HTMLButtonElement | undefined = $state();
+  // Al cerrar con «Listo» el botón desaparece: el foco vuelve a «Cambiar» para no perderse
+  const cierraCtl = () => {
+    ctlAbierto = false;
+    cambiar?.focus();
+  };
+  const dia = $derived(resumenDia(hoy.ctx));
+
   const modo = $derived(hoy.modo);
   const enYo = $derived(modo === "yo");
   const enFoto = $derived(modo === "foto");
@@ -80,21 +89,18 @@
   <p class="eyebrow">{fecha}</p>
   <h1 class="a-h1">¿Qué me pongo?</h1>
 </header>
-<div class="opts-r a-modo" role="radiogroup" aria-label="Modo">
-  {#each MODOS as [id, n] (id)}
-    <label
-      ><input
-        type="radio"
-        name="a-modo"
-        value={id}
-        id={"a-modo-" + id}
-        checked={modo === id}
-        onchange={() => hoy.eligeModo(id as Modo)}
-      /><span>{n}</span></label
-    >
-  {/each}
+<div class="card h-dia">
+  <div><small>Tu día</small><b id="h-dia-t">{dia}</b></div>
+  <button
+    type="button"
+    class="a-btn ghost"
+    aria-expanded={ctlAbierto ? "true" : "false"}
+    aria-controls="a-ctl"
+    bind:this={cambiar}
+    onclick={() => (ctlAbierto = !ctlAbierto)}>{ctlAbierto ? "Cerrar" : "Cambiar"}</button
+  >
 </div>
-<div class="card a-ctl">
+<div class="card a-ctl" id="a-ctl" hidden={!ctlAbierto}>
   <fieldset class="pick">
     <legend>Ocasión</legend>
     <p class="pick-h">¿Todo el día fuera? Marca varias, en orden.</p>
@@ -195,40 +201,50 @@
       {/each}
     </div>
   </fieldset>
-  <div class="a-row" id="a-prop-row" hidden={modo !== "propon"}>
-    <button type="button" class="a-btn" onclick={() => hoy.montar(true)}>Montar outfits</button><button
-      type="button"
-      class="a-btn ghost"
-      hidden={!hoy.hayIA || aviso !== null}
-      disabled={hoy.cargandoIA}
-      onclick={() => (aviso = avisoEnvio(app.ajustes, DATOS_PEDIR_IA))}>Pedir a la IA</button
-    >
+  <div class="a-row">
+    <button type="button" class="a-btn" onclick={cierraCtl}>Listo</button>
   </div>
-  {#if aviso !== null}
-    <div class="ref-permiso" role="group" aria-label="Permiso para enviar a la IA" bind:this={grupo}>
-      <p>{aviso}</p>
-      <button type="button" class="a-btn" onclick={aceptaPermiso}>Sí, enviarlos</button>
-      <button type="button" class="a-btn ghost" onclick={cierraPermiso}>No</button>
-    </div>
-  {/if}
 </div>
+<div class="h-main" id="a-prop-row" hidden={modo !== "propon"}>
+  <button type="button" class="a-btn" onclick={() => hoy.montar(true)}>Propónme looks</button><button
+    type="button"
+    class="a-btn ghost"
+    hidden={!hoy.hayIA || aviso !== null}
+    disabled={hoy.cargandoIA}
+    onclick={() => (aviso = avisoEnvio(app.ajustes, DATOS_PEDIR_IA))}>Pedir a la IA</button
+  >
+</div>
+{#if aviso !== null}
+  <div class="ref-permiso" role="group" aria-label="Permiso para enviar a la IA" bind:this={grupo}>
+    <p>{aviso}</p>
+    <button type="button" class="a-btn" onclick={aceptaPermiso}>Sí, enviarlos</button>
+    <button type="button" class="a-btn ghost" onclick={cierraPermiso}>No</button>
+  </div>
+{/if}
+{#if modo === "propon"}
+  <div class="h-modos" role="group" aria-label="Otras formas de montar el look">
+    {#each ACCESOS as [id, titulo, para] (id)}
+      <button type="button" onclick={() => hoy.eligeModo(id)}><b>{titulo}</b><span>{para}</span></button>
+    {/each}
+  </div>
+{:else}
+  <button type="button" class="h-volver" onclick={() => hoy.eligeModo("propon")}>← Volver</button>
+{/if}
 <HoyFoto activo={enFoto} />
 <div class="card a-yo" id="a-refs" hidden={modo !== "refs"}>
-  <h2>Referencias</h2>
+  <h2>Como mis referencias</h2>
   <p class="a-msg">
-    Sube capturas de looks que te gusten. La IA las mira (solo si tú la dejas, foto a foto), apunta colores,
-    estéticas y prendas, y lo uso para proponerte outfits más a tu gusto.
+    Monto looks con tu armario inspirados en las fotos de looks que te gustan.
+    <button type="button" class="a-link" onclick={() => verInspiracion("refs")}
+      >Ver o subir referencias</button
+    >
   </p>
-  <div id="a-refs-gusto"><Gusto /></div>
   <div class="a-row">
     <button type="button" class="a-btn" onclick={() => hoy.montar(true)}>Looks como mis referencias</button>
   </div>
 </div>
 <HoyAncla activo={modo === "ancla"} />
 <HoyYo activo={enYo} />
-<div class="a-out" id="a-espejo" hidden={!enYo}>
-  <Espejo />
-</div>
 <div class="a-out" id="a-out" aria-live="polite" hidden={enYo || enFoto} bind:this={salida}>
   {#if hoy.cargandoIA}
     <p class="a-note" role="status">La IA está mirando tu armario…</p>
@@ -251,7 +267,9 @@
       <h3>{sinOutfit.titulo}</h3>
       <p class="a-msg">{sinOutfit.texto}</p>
       {#if modo !== "ancla"}
-        <button type="button" class="a-btn" onclick={() => ver("deseos")}>Ver prendas que te faltan</button>
+        <button type="button" class="a-btn" onclick={() => verInspiracion("falta")}
+          >Ver prendas que te faltan</button
+        >
       {/if}
     </div>
   {/if}
@@ -264,6 +282,10 @@
     </div>
   {/if}
 </div>
+<details class="h-esp" id="a-espejo" hidden={enFoto}>
+  <summary>Antes de salir: espejo, 30 segundos</summary>
+  <Espejo />
+</details>
 <p class="a-foot">
-  <button type="button" class="a-link" onclick={() => ver("deseos")}>Prendas que te faltan</button>
+  <button type="button" class="a-link" onclick={() => verInspiracion("falta")}>Prendas que te faltan</button>
 </p>

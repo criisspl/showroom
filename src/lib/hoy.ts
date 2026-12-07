@@ -39,12 +39,12 @@ import type {
 } from "./tipos.ts";
 
 export type Modo = "propon" | "ancla" | "yo" | "foto" | "refs";
-export const MODOS: [Modo, string][] = [
-  ["propon", "Propónme looks"],
-  ["ancla", "Con estas prendas"],
-  ["yo", "Lo monto yo"],
-  ["foto", "Foto de un look"],
-  ["refs", "Referencias"]
+/** Accesos de Hoy a los modos que no son «Propónme looks»: título y para qué sirve. */
+export const ACCESOS: [Exclude<Modo, "propon">, string, string][] = [
+  ["ancla", "Con una prenda", "El look alrededor de algo que te apetece"],
+  ["yo", "Lo monto yo", "Te digo si pega"],
+  ["foto", "Foto de un look", "Qué funciona y qué mejorar"],
+  ["refs", "Como mis referencias", "Inspirado en los looks que te gustan"]
 ];
 
 /** Prenda del motor con los rasgos extra de las que aún no están en el armario. */
@@ -111,6 +111,10 @@ export const lugarDe = (c: CtxHoy): string =>
   (c.cond.humedad ? ", húmedo" : "") +
   (c.cond.entorno !== "ciudad" ? " · " + ENTN[c.cond.entorno] : "") +
   (c.est !== estacionHoy() ? " · en " + TEMPN[c.est] : "");
+
+/** Resumen de «Tu día» en Hoy: el plan y, si es la de hoy, la estación (si no, ya la dice lugarDe). */
+export const resumenDia = (c: CtxHoy): string =>
+  lugarDe(c) + (c.est === estacionHoy() ? " · " + TEMPN[c.est] : "");
 
 const PRINC: Partial<Record<Cat, 1>> = { arriba: 1, abajo: 1, vestido: 1 };
 export const esPrincipal = (cat: Cat) => !!PRINC[cat];
@@ -733,7 +737,7 @@ export function tarjetaDe(
     if (h.generico && e.noGen[h.nombre]) {
       notas.push({
         tipo: "texto",
-        texto: "Apuntado: no tienes " + minus(h.nombre) + ". Mira ideas en Deseos."
+        texto: "Apuntado: no tienes " + minus(h.nombre) + ". Mira ideas en Inspiración."
       });
       return;
     }

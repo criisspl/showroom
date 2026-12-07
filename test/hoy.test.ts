@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   LIMITE_OCA,
   LIMITE_TEMP,
-  MODOS,
+  ACCESOS,
   MOTIVOS,
   OPCIONES_BANDA,
   OPCIONES_OCA,
@@ -18,6 +18,7 @@ import {
   etiquetaHueco,
   huecos,
   lugarDe,
+  resumenDia,
   mayus,
   minus,
   montaConVirtual,
@@ -50,6 +51,7 @@ import {
 } from "../src/lib/hoy.ts";
 import type { DatosHoy, EntornoTarjeta, Hueco, Origen, PrendaHoy, Seleccion } from "../src/lib/hoy.ts";
 import { claveDe, esVirtual, estado, ocaDe, setEstado } from "../src/lib/engine.ts";
+import { TEMPN, estacionHoy } from "../src/data/constants.ts";
 import type { Mejora } from "../src/lib/engine.ts";
 import { perfilManual } from "../src/lib/analysis.ts";
 import { construyePaleta } from "../src/lib/color.ts";
@@ -374,7 +376,7 @@ test("tarjetaDe trata los huecos genéricos que ya dijiste que no tienes", () =>
   assert.ok(nombres.length > 0);
   const noGen = Object.fromEntries(nombres.map((n) => [n, 1 as const]));
   const t = tarjetaDe({ ids: ["t1", "b1"] }, 1, ctx(), "local", 0, entorno({ datos: sin, noGen }));
-  assert.ok(t.notas.some((n) => n.texto.includes("Mira ideas en Deseos")));
+  assert.ok(t.notas.some((n) => n.texto.includes("Mira ideas en Inspiración")));
 });
 
 test("tarjetaDe pinta las prendas virtuales según de dónde vengan", () => {
@@ -626,8 +628,19 @@ test("textoSinOutfit y armarioInsuficiente", () => {
   assert.equal(armarioInsuficiente(), false);
 });
 
-test("las opciones de ocasión, tiempo y modos están completas", () => {
+test("las opciones de ocasión, tiempo y accesos están completas", () => {
   assert.ok(OPCIONES_OCA.length > 3);
   assert.ok(OPCIONES_BANDA.length > 2);
-  assert.equal(MODOS.length, 5);
+  assert.deepEqual(
+    ACCESOS.map((a) => a[0]),
+    ["ancla", "yo", "foto", "refs"]
+  );
+});
+
+test("resumenDia añade la estación solo si es la de hoy", () => {
+  const hoyMismo = ctx({ est: estacionHoy() });
+  assert.equal(resumenDia(hoyMismo), lugarDe(hoyMismo) + " · " + TEMPN[hoyMismo.est]);
+  const otra = ctx({ est: hoyMismo.est === "verano" ? "invierno" : "verano" });
+  assert.equal(resumenDia(otra), lugarDe(otra));
+  assert.match(resumenDia(otra), / · en /);
 });
