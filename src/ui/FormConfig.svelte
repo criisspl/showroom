@@ -139,43 +139,43 @@
 </script>
 
 <h2>Dónde se guardan tus datos</h2>
-<label class="a-f"
-  ><span>Almacenamiento</span><select id={pref + "-alm"} bind:value={almacen}>
+<label class="a-f">
+  <span>Almacenamiento</span><select id={pref + "-alm"} bind:value={almacen}>
     {#each opcionesAlmacen() as o (o.id)}
       <option value={o.id}>{o.n}</option>
     {/each}
-  </select></label
->
+  </select>
+</label>
 <p class="a-msg">{ALMACENES[almacen].nota}</p>
 
 <h2>Inteligencia artificial</h2>
-<label class="a-f"
-  ><span>Qué IA usar</span><select id={pref + "-prov"} bind:value={proveedor} onchange={eligeProveedor}>
+<label class="a-f">
+  <span>Qué IA usar</span><select id={pref + "-prov"} bind:value={proveedor} onchange={eligeProveedor}>
     {#each opcionesProveedor() as o (o.id)}
       <option value={o.id}>{o.n}</option>
     {/each}
-  </select></label
->
+  </select>
+</label>
 <p class="a-msg" id={pref + "-prov-nota"} role="status" aria-live="polite">{vista.nota}</p>
 <div id={pref + "-propia"} hidden={!vista.propia}>
-  <label class="a-f"
-    ><span>Modelo</span><input
+  <label class="a-f">
+    <span>Modelo</span><input
       type="text"
       id={pref + "-modelo"}
       autocomplete="off"
       placeholder={vista.placeholderModelo}
       bind:value={modelo}
-    /><small>Tiene que entender imágenes para analizar fotos.</small></label
-  >
-  <label class="a-f"
-    ><span>URL de la API</span><input
+    /><small>Tiene que entender imágenes para analizar fotos.</small>
+  </label>
+  <label class="a-f">
+    <span>URL de la API</span><input
       type="url"
       id={pref + "-url"}
       autocomplete="off"
       placeholder={vista.placeholderUrl}
       bind:value={url}
-    /><small>Tiene que empezar por https://</small></label
-  >
+    /><small>Tiene que empezar por https://</small>
+  </label>
 </div>
 {#if muestraClave}
   {#if estado === "sin-cifrar"}
@@ -191,46 +191,48 @@
     <p class="a-msg" role="status">Tu clave está guardada cifrada y desbloqueada en esta sesión.</p>
   {/if}
   {#if pideClave}
-    <label class="a-f"
-      ><span>Tu clave</span><input
+    <label class="a-f">
+      <span>Tu clave</span><input
         type="password"
         id={pref + "-clave"}
         autocomplete="off"
         bind:value={clave}
-      /><small
-        ><a
+      /><small>
+        <a
           id={pref + "-clave-link"}
           href={vista.enlaceClave || "#"}
           hidden={!vista.enlaceClave}
           target="_blank"
-          rel="noopener">Consigue una clave ↗</a
-        ></small
-      ></label
-    >
+          rel="noopener"
+        >
+          Consigue una clave ↗
+        </a>
+      </small>
+    </label>
   {/if}
   {#if pideClave || estado === "sin-cifrar" || estado === "bloqueada"}
-    <label class="a-f"
-      ><span>Contraseña de tu clave</span><input
+    <label class="a-f">
+      <span>Contraseña de tu clave</span><input
         type="password"
         id={pref + "-contrasena"}
         autocomplete="off"
         bind:value={contrasena}
-      /><small
-        >Cifra la clave en este navegador. No se puede recuperar: si la olvidas, tendrás que escribir la clave
-        otra vez.</small
-      ></label
-    >
+      /><small>
+        Cifra la clave en este navegador. No se puede recuperar: si la olvidas, tendrás que escribir la clave
+        otra vez.
+      </small>
+    </label>
   {/if}
   <div class="a-row">
     {#if estado === "bloqueada" && !cambiando}
-      <button type="button" class="a-btn ghost" id={pref + "-desbloquea"} onclick={desbloquear}
-        >Desbloquear</button
-      >
+      <button type="button" class="a-btn ghost" id={pref + "-desbloquea"} onclick={desbloquear}>
+        Desbloquear
+      </button>
     {/if}
     {#if (estado === "bloqueada" || estado === "desbloqueada") && !cambiando}
-      <button type="button" class="a-btn ghost" id={pref + "-cambia"} onclick={() => (cambiando = true)}
-        >Cambiar clave</button
-      >
+      <button type="button" class="a-btn ghost" id={pref + "-cambia"} onclick={() => (cambiando = true)}>
+        Cambiar clave
+      </button>
     {/if}
     {#if estado === "bloqueada" || estado === "desbloqueada"}
       <button type="button" class="a-btn ghost" id={pref + "-quita"} onclick={quitar}>Quitar clave</button>
@@ -238,7 +240,9 @@
   </div>
 {/if}
 <div class="a-row">
-  <button type="button" class="a-btn" id={pref + "-guarda"} onclick={guardaYSigue}>{textoGuardar}</button
-  ><button type="button" class="a-btn ghost" id={pref + "-prueba"} onclick={prueba}>Probar conexión</button
-  ><span class="a-msg" id={pref + "-msg"} role="status" aria-live="polite">{msg}</span>
+  <button type="button" class="a-btn" id={pref + "-guarda"} onclick={guardaYSigue}>
+    {textoGuardar}
+  </button><button type="button" class="a-btn ghost" id={pref + "-prueba"} onclick={prueba}>
+    Probar conexión
+  </button><span class="a-msg" id={pref + "-msg"} role="status" aria-live="polite">{msg}</span>
 </div>

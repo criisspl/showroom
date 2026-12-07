@@ -135,13 +135,14 @@
       hidden={anadida}
       disabled={guardando}
       onclick={() => guardaLista(false)}
-      >{r.v === "no" ? "Añadir a Mi lista igualmente" : "Añadir a Mi lista"}</button
     >
+      {r.v === "no" ? "Añadir a Mi lista igualmente" : "Añadir a Mi lista"}
+    </button>
     <button type="button" class="a-btn ghost" onclick={yaComprada}>Ya la he comprado</button>
     {#if hayOtra}
-      <button type="button" class="a-btn ghost" hidden={pidiendo} disabled={opinando} onclick={pidePermiso}
-        >Segunda opinión de la IA</button
-      >
+      <button type="button" class="a-btn ghost" hidden={pidiendo} disabled={opinando} onclick={pidePermiso}>
+        Segunda opinión de la IA
+      </button>
       {#if pidiendo}
         <div class="ref-permiso" role="group" aria-label="Permiso para enviar a la IA">
           <p>{aviso}</p>

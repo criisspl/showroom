@@ -154,26 +154,26 @@
   {#if !hoy.hayIA}
     <p class="aviso">Para analizar fotos hace falta la IA: actívala en Ajustes.</p>
   {/if}
-  <label class="a-btn ghost" style="position: relative; justify-self: start"
-    >Hacer o elegir foto<input
+  <label class="a-btn ghost" style="position: relative; justify-self: start">
+    Hacer o elegir foto<input
       type="file"
       id="a-fl-file"
       accept="image/*"
       style="position: absolute; inset: 0; opacity: 0"
       onchange={(ev) => eligeFoto(ev.currentTarget.files?.[0])}
-    /></label
-  >
+    />
+  </label>
   <div class="a-fl-prev">
     {#if elegida}<img src={elegida.url} alt="Tu look" />{/if}
   </div>
-  <label class="a-check"
-    ><input type="checkbox" bind:checked={acepto} />
-    <span>Acepto enviar esta foto a la IA para analizarla</span></label
-  >
+  <label class="a-check">
+    <input type="checkbox" bind:checked={acepto} />
+    <span>Acepto enviar esta foto a la IA para analizarla</span>
+  </label>
   <div class="a-row">
-    <button type="button" class="a-btn" disabled={!elegida || analizando} onclick={analiza}
-      >Analizar mi look</button
-    ><span class="a-msg" role="status" aria-live="polite">{mensaje}</span>
+    <button type="button" class="a-btn" disabled={!elegida || analizando} onclick={analiza}>
+      Analizar mi look
+    </button><span class="a-msg" role="status" aria-live="polite">{mensaje}</span>
   </div>
 </div>
 <div class="a-out" id="a-fl-out" aria-live="polite" hidden={!activo}>

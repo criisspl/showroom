@@ -87,9 +87,9 @@
     {/each}
   </ul>
   <!-- Sin librerías ni servidores: el navegador genera el PDF desde esta misma pantalla -->
-  <button type="button" class="a-btn ghost no-print" onclick={() => window.print()}
-    >Guardar mi guía en PDF</button
-  >
+  <button type="button" class="a-btn ghost no-print" onclick={() => window.print()}>
+    Guardar mi guía en PDF
+  </button>
   {#if p.resumen}<p class="a-note">{p.resumen}</p>{/if}
   {#if p.origen !== "ia"}
     <div class="card a-cta">
@@ -304,11 +304,11 @@
         <legend>Estación</legend>
         <div class="opts-r">
           {#each ESTACIONES as [id, n] (id)}
-            <label
-              ><input type="radio" name="i-est" value={id} id={"i-est-" + id} bind:group={est} /><span
-                >{n}</span
-              ></label
-            >
+            <label>
+              <input type="radio" name="i-est" value={id} id={"i-est-" + id} bind:group={est} /><span>
+                {n}
+              </span>
+            </label>
           {/each}
         </div>
       </fieldset>
@@ -316,11 +316,11 @@
         <legend>Ocasión</legend>
         <div class="opts-r">
           {#each OCAS as o (o.id)}
-            <label
-              ><input type="radio" name="i-oca" value={o.id} id={"i-oca-" + o.id} bind:group={oca} /><span
-                >{o.n}</span
-              ></label
-            >
+            <label>
+              <input type="radio" name="i-oca" value={o.id} id={"i-oca-" + o.id} bind:group={oca} /><span>
+                {o.n}
+              </span>
+            </label>
           {/each}
         </div>
       </fieldset>
@@ -331,9 +331,9 @@
   </section>
 
   <div class="a-row" style:margin-top="28px">
-    <button type="button" class="a-btn ghost no-print" onclick={() => ver("bienvenida")}
-      >Rehacer mi análisis</button
-    >
+    <button type="button" class="a-btn ghost no-print" onclick={() => ver("bienvenida")}>
+      Rehacer mi análisis
+    </button>
     <button type="button" class="a-btn ghost no-print" onclick={() => ver("ajustes")}>Ajustes</button>
   </div>
 {/if}

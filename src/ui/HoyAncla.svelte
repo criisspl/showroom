@@ -109,19 +109,19 @@
           <div class="a-ask-pic" style:background={idea.color}></div>
           <div class="a-ask-tx">
             <small>{CATN[idea.cat]} · ¿la tienes?</small>
-            <b
-              >{idea.nombre +
+            <b>
+              {idea.nombre +
                 (idea.generica || idea.nombre.toLowerCase().includes(idea.colorN.toLowerCase())
                   ? ""
-                  : ", en " + idea.colorN.toLowerCase())}</b
-            >
+                  : ", en " + idea.colorN.toLowerCase())}
+            </b>
             <span>{idea.porque}</span>
           </div>
           <div class="a-row">
             <button type="button" class="a-btn" onclick={() => hoy.abreIdea(idea.id)}>Sí, la tengo</button>
-            <button type="button" class="a-btn ghost" onclick={() => hoy.noTengoIdea(idea.id, idea.nombre)}
-              >No</button
-            >
+            <button type="button" class="a-btn ghost" onclick={() => hoy.noTengoIdea(idea.id, idea.nombre)}>
+              No
+            </button>
           </div>
         </div>
         {#if hoy.ideaAbierta === idea.id}
@@ -143,8 +143,10 @@
                       wid: null
                     },
                     "ancla"
-                  )}>Subirla ahora</button
+                  )}
               >
+                Subirla ahora
+              </button>
             {:else}
               <p class="a-msg">¿Cuál es? La pongo con lo que has elegido.</p>
               <div class="yo-grid">
@@ -171,27 +173,29 @@
   </div>
   <details class="a-ancla-otra">
     <summary><b>¿No está en tu armario? Descríbela</b></summary>
-    <label class="a-f"
-      ><span>Qué prenda es</span><input
+    <label class="a-f">
+      <span>Qué prenda es</span><input
         type="text"
         maxlength="60"
         placeholder="Por ejemplo: falda de cuadros, blazer de lino"
         bind:value={nombre}
-      /></label
-    >
+      />
+    </label>
     <div class="a-row">
-      <label class="a-f"
-        ><span>Tipo</span><select bind:value={cat}>
+      <label class="a-f">
+        <span>Tipo</span><select bind:value={cat}>
           {#each CATS as [id, texto] (id)}<option value={id}>{texto}</option>{/each}
-        </select></label
-      ><label class="a-f"><span>Color</span><input type="color" bind:value={color} /></label>
+        </select>
+      </label><label class="a-f"><span>Color</span><input type="color" bind:value={color} /></label>
     </div>
     <div class="a-row">
       <button type="button" class="a-btn" onclick={descrita}>Monta looks con ella</button><span
         class="a-msg"
         role="status"
-        aria-live="polite">{mensaje}</span
+        aria-live="polite"
       >
+        {mensaje}
+      </span>
     </div>
   </details>
 </div>

@@ -12,15 +12,15 @@
 
 <div class="opts-r a-modo h-sub" {id} role="radiogroup" aria-label={nombre}>
   {#each items as [v, texto] (v)}
-    <label
-      ><input
+    <label>
+      <input
         type="radio"
         name={id}
         value={v}
         id={id + "-" + v}
         checked={actual === v}
         onchange={() => elige(v)}
-      /><span>{texto}</span></label
-    >
+      /><span>{texto}</span>
+    </label>
   {/each}
 </div>
