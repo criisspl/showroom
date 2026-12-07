@@ -71,8 +71,8 @@
     </p>
   {:else}
     <div class="a-row">
-      <label
-        >Copiar a
+      <label>
+        Copiar a
         <select id="s-migra-destino" bind:value={elegido} disabled={enCurso}>
           {#each destinos as d (d.id)}
             <option value={d.id}>{d.n}</option>
@@ -85,17 +85,19 @@
       Si el destino ya tiene datos, reemplazarlos (antes se descarga una copia suya)
     </label>
     <div class="a-row">
-      <button type="button" class="a-btn ghost" id="s-migra-go" onclick={copia} disabled={enCurso}
-        >Copiar</button
-      >
+      <button type="button" class="a-btn ghost" id="s-migra-go" onclick={copia} disabled={enCurso}>
+        Copiar
+      </button>
       <button
         type="button"
         class="a-btn ghost"
         id="s-migra-cancela"
         onclick={() => control?.abort()}
         hidden={!enCurso}
-        disabled={escribiendo}>Cancelar</button
+        disabled={escribiendo}
       >
+        Cancelar
+      </button>
     </div>
   {/if}
   <p class="a-msg" id="s-migra-msg" role="status" aria-live="polite">{msg}</p>

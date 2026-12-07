@@ -11,9 +11,9 @@
 </script>
 
 {#each items as it (it[0])}
-  <label
-    ><input type="radio" name={nombre} value={it[0]} id={nombre + "-" + it[0]} bind:group={valor} /><span
-      >{it[1]}</span
-    ></label
-  >
+  <label>
+    <input type="radio" name={nombre} value={it[0]} id={nombre + "-" + it[0]} bind:group={valor} /><span>
+      {it[1]}
+    </span>
+  </label>
 {/each}

@@ -142,10 +142,11 @@
 />
 <div class="h-sec" id="w-sec-compra" hidden={seccion.inspiracion !== "compra"}>
   <div class="card w-buybox">
-    <b>¿Has visto algo en una tienda?</b><span>Hazle una foto y te digo si merece la pena comprarlo.</span
-    ><button type="button" class="a-btn" id="w-buy" onclick={() => abreForm(null, null, "compra")}
-      >¿Lo compro?</button
-    >
+    <b>¿Has visto algo en una tienda?</b><span>
+      Hazle una foto y te digo si merece la pena comprarlo.
+    </span><button type="button" class="a-btn" id="w-buy" onclick={() => abreForm(null, null, "compra")}>
+      ¿Lo compro?
+    </button>
   </div>
   <div id="w-form-slot">
     {#if form.abierto && form.lugar === "deseos"}<FormPrenda />{/if}
@@ -158,16 +159,16 @@
   <p class="hand" id="w-nota">{datos.nota}</p>
   <div class="opts-r a-filter" id="w-filter">
     {#each datos.filtros as f (f.id)}
-      <label
-        ><input
+      <label>
+        <input
           type="radio"
           name="w-filter"
           value={f.id}
           id={"w-filter-" + f.id}
           checked={datos.filtro === f.id}
           onchange={() => eligeFiltro(f.id)}
-        /><span>{f.texto}</span></label
-      >
+        /><span>{f.texto}</span>
+      </label>
     {/each}
   </div>
   <ul class="w-list" id="w-list">
@@ -187,8 +188,9 @@
               {@render pinterestBtn((d.nombre ?? "") + " outfit", "Outfits con ella")}
             </div>
             <div class="a-row">
-              <button type="button" class="a-btn ghost" onclick={() => propiaYaLaTengo(d)}>Ya la tengo</button
-              >
+              <button type="button" class="a-btn ghost" onclick={() => propiaYaLaTengo(d)}>
+                Ya la tengo
+              </button>
               <button type="button" class="a-btn ghost" onclick={() => quita(d)}>Quitar</button>
             </div>
           </div>
@@ -225,17 +227,18 @@
           <div class="a-row">
             {#if t.st === "tengo"}
               <span class="a-msg">Ya la tienes.</span>
-              <button type="button" class="a-btn ghost" onclick={() => ponDeseo(t.w.id, null)}
-                >Deshacer</button
-              >
+              <button type="button" class="a-btn ghost" onclick={() => ponDeseo(t.w.id, null)}>
+                Deshacer
+              </button>
             {:else}
               <button
                 type="button"
                 class="a-btn ghost"
                 aria-pressed={t.st === "quiero" ? "true" : "false"}
                 onclick={() => ponDeseo(t.w.id, t.st === "quiero" ? null : "quiero")}
-                >{t.st === "quiero" ? "En mi lista" : "La quiero"}</button
               >
+                {t.st === "quiero" ? "En mi lista" : "La quiero"}
+              </button>
               <button type="button" class="a-btn ghost" onclick={() => yaLaTengo(t.w)}>Ya la tengo</button>
             {/if}
           </div>
@@ -247,8 +250,8 @@
     {/if}
   </ul>
   <form class="card w-own" id="w-own" novalidate onsubmit={nuevoDeseo}>
-    <label class="a-f"
-      ><span>¿Has visto algo que no está aquí?</span><input
+    <label class="a-f">
+      <span>¿Has visto algo que no está aquí?</span><input
         type="text"
         id="w-own-n"
         maxlength="60"
@@ -256,15 +259,17 @@
         autocomplete="off"
         bind:this={campo}
         bind:value={nombre}
-      /></label
-    >
+      />
+    </label>
     <div class="a-row">
       <button type="submit" class="a-btn">Añadir a mi lista</button><span
         class="a-msg"
         id="w-own-msg"
         role="status"
-        aria-live="polite">{msg}</span
+        aria-live="polite"
       >
+        {msg}
+      </span>
     </div>
   </form>
   <p class="a-note w-pin">

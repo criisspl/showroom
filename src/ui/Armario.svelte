@@ -73,8 +73,10 @@
     type="button"
     class="a-btn ghost"
     id="a-buy"
-    onclick={compra}>¿Lo compro?</button
+    onclick={compra}
   >
+    ¿Lo compro?
+  </button>
 </div>
 {#if form.abierto && form.lugar === "armario"}<FormPrenda />{/if}
 <div class="opts-r a-filter" id="a-filter">
@@ -89,8 +91,10 @@
       <button type="button" class="a-item" onclick={() => abreForm(it.p)}>
         <Miniatura p={it.p}>
           {#if it.fuera}<span class="a-badge">Fuera de paleta</span>{:else if it.revisar}<span
-              class="a-badge rev">Revisar</span
-            >{/if}
+              class="a-badge rev"
+            >
+              Revisar
+            </span>{/if}
         </Miniatura>
         <b>{it.p.nombre || "Sin nombre"}</b>
         <span class="meta"><i style:background={it.p.color}></i><span>{it.color} · {it.usos}</span></span>
@@ -99,7 +103,7 @@
   {/each}
 </ul>
 <p class="a-foot">
-  <button type="button" class="a-link" onclick={() => verInspiracion("falta")}
-    >Ver qué prendas te faltan</button
-  >
+  <button type="button" class="a-link" onclick={() => verInspiracion("falta")}>
+    Ver qué prendas te faltan
+  </button>
 </p>

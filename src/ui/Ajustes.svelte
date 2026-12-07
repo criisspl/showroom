@@ -53,22 +53,22 @@
   </p>
   <div class="a-row">
     <button type="button" class="a-btn ghost" id="s-exporta" onclick={exporta}>Descargar copia</button>
-    <label class="a-btn ghost" style="position: relative"
-      >Importar copia<input
+    <label class="a-btn ghost" style="position: relative">
+      Importar copia<input
         type="file"
         id="s-importa"
         accept="application/json,.json"
         style="position: absolute; inset: 0; opacity: 0"
         onchange={(ev) => importaArchivo(ev.currentTarget, (t: string) => (datosMsg = t))}
-      /></label
-    >
+      />
+    </label>
   </div>
   <div class="a-row">
-    <button type="button" class="a-btn ghost" id="s-rehacer" onclick={() => ver("bienvenida")}
-      >Rehacer mi análisis</button
-    ><button type="button" class="a-btn danger" id="s-borra" onclick={borra}
-      >{armado ? "Pulsa otra vez: se borra todo" : "Borrar todo"}</button
-    >
+    <button type="button" class="a-btn ghost" id="s-rehacer" onclick={() => ver("bienvenida")}>
+      Rehacer mi análisis
+    </button><button type="button" class="a-btn danger" id="s-borra" onclick={borra}>
+      {armado ? "Pulsa otra vez: se borra todo" : "Borrar todo"}
+    </button>
   </div>
   <p class="a-msg" id="s-datos-msg" role="status" aria-live="polite">{datosMsg}</p>
 </div>

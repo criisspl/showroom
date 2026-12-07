@@ -102,8 +102,9 @@
   {#if t.mezcla}<p class="a-mix">{t.mezcla}</p>{/if}
   {#if t.pin}
     <div class="a-row a-pin">
-      <a class="pinbtn" href={pinterest(t.pin)} target="_blank" rel="noopener">Ver looks así en Pinterest ↗</a
-      >
+      <a class="pinbtn" href={pinterest(t.pin)} target="_blank" rel="noopener">
+        Ver looks así en Pinterest ↗
+      </a>
     </div>
   {/if}
   {#if t.maquillaje}
@@ -127,9 +128,9 @@
     <p class="a-note hueco-n">
       {n.texto}
       {#if n.tipo === "lista"}
-        <button type="button" class="a-link" onclick={() => hoy.quieroEnLista(n.h.id)}
-          >Añadir a mi lista</button
-        >
+        <button type="button" class="a-link" onclick={() => hoy.quieroEnLista(n.h.id)}>
+          Añadir a mi lista
+        </button>
       {:else if n.tipo === "ahora"}
         <button type="button" class="a-link" onclick={() => hoy.anadeAlLook(n.h, idx)}>{n.boton}</button>
       {/if}
@@ -144,9 +145,9 @@
       </div>
       <div class="a-row">
         {#each t.fotoAdd as h (h.id)}
-          <button type="button" class="a-btn ghost" onclick={() => hoy.anadeAlLook(h, idx)}
-            >Añadir {h.nombre.toLowerCase()}</button
-          >
+          <button type="button" class="a-btn ghost" onclick={() => hoy.anadeAlLook(h, idx)}>
+            Añadir {h.nombre.toLowerCase()}
+          </button>
         {/each}
         {#if t.fotoAdd.length > 1}
           <button
@@ -154,8 +155,9 @@
             class="a-btn"
             disabled={hoy.anadiendo}
             onclick={() => hoy.anadeTodasFoto(t.fotoAdd)}
-            >{hoy.anadiendo ? "Añadiendo…" : "Añadir todas"}</button
           >
+            {hoy.anadiendo ? "Añadiendo…" : "Añadir todas"}
+          </button>
         {/if}
       </div>
     </div>
@@ -180,19 +182,19 @@
     <p class="a-note hueco-n">
       Apuntado: no tienes {u.nombre.toLowerCase()}.
       {#if u.puedeLista}
-        <button type="button" class="a-link" onclick={() => hoy.quieroEnLista(u.id, true)}
-          >Añadir a mi lista</button
-        >
+        <button type="button" class="a-link" onclick={() => hoy.quieroEnLista(u.id, true)}>
+          Añadir a mi lista
+        </button>
       {/if}
     </p>
   {/if}
   <div class="a-row">
-    <button type="button" class="a-btn" disabled={guardando.hoy} onclick={() => guarda("hoy")}
-      >{hecho.hoy || "Me lo pongo hoy"}</button
-    >
-    <button type="button" class="a-btn ghost" disabled={guardando.guardar} onclick={() => guarda("guardar")}
-      >{hecho.guardar || "Guardar"}</button
-    >
+    <button type="button" class="a-btn" disabled={guardando.hoy} onclick={() => guarda("hoy")}>
+      {hecho.hoy || "Me lo pongo hoy"}
+    </button>
+    <button type="button" class="a-btn ghost" disabled={guardando.guardar} onclick={() => guarda("guardar")}>
+      {hecho.guardar || "Guardar"}
+    </button>
   </div>
   {#if origen !== "foto"}
     <HoyValora {o} {c} dest={idx} />

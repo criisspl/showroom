@@ -97,8 +97,10 @@
     aria-expanded={ctlAbierto ? "true" : "false"}
     aria-controls="a-ctl"
     bind:this={cambiar}
-    onclick={() => (ctlAbierto = !ctlAbierto)}>{ctlAbierto ? "Cerrar" : "Cambiar"}</button
+    onclick={() => (ctlAbierto = !ctlAbierto)}
   >
+    {ctlAbierto ? "Cerrar" : "Cambiar"}
+  </button>
 </div>
 <div class="card a-ctl" id="a-ctl" hidden={!ctlAbierto}>
   <fieldset class="pick">
@@ -106,8 +108,8 @@
     <p class="pick-h">¿Todo el día fuera? Marca varias, en orden.</p>
     <div class="opts-r">
       {#each OCAS as o (o.id)}
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             name="a-oca"
             value={o.id}
@@ -117,8 +119,8 @@
               hoy.marcaOca(o.id, ev.currentTarget.checked);
               devuelve(ev, hoy.ocas.includes(o.id));
             }}
-          /><span>{o.n}<small>{o.s}</small></span></label
-        >
+          /><span>{o.n}<small>{o.s}</small></span>
+        </label>
       {/each}
     </div>
   </fieldset>
@@ -126,16 +128,16 @@
     <legend>Estación del año</legend>
     <div class="opts-r">
       {#each TEMPORADAS as [id, n] (id)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             name="a-est"
             value={id}
             id={"a-est-" + id}
             checked={hoy.est === id}
             onchange={() => hoy.eligeEst(id)}
-          /><span>{n}</span></label
-        >
+          /><span>{n}</span>
+        </label>
       {/each}
     </div>
   </fieldset>
@@ -144,8 +146,8 @@
     <p class="pick-h">Si va a cambiar, marca dos: el de la mañana y el de la tarde.</p>
     <div class="opts-r">
       {#each BANDAS as b (b.id)}
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             name="a-temp"
             value={b.id}
@@ -155,49 +157,49 @@
               hoy.marcaBanda(b.id, ev.currentTarget.checked);
               devuelve(ev, hoy.bandas.includes(b.id));
             }}
-          /><span>{b.n}<small>{b.s}</small></span></label
-        >
+          /><span>{b.n}<small>{b.s}</small></span>
+        </label>
       {/each}
     </div>
     <div class="a-conds">
-      <label class="a-check"
-        ><input
+      <label class="a-check">
+        <input
           type="checkbox"
           id="a-lluvia"
           checked={hoy.lluvia}
           onchange={(ev) => hoy.marcaCond("lluvia", ev.currentTarget.checked)}
-        /><span>Llueve</span></label
-      ><label class="a-check"
-        ><input
+        /><span>Llueve</span>
+      </label><label class="a-check">
+        <input
           type="checkbox"
           id="a-viento"
           checked={hoy.viento}
           onchange={(ev) => hoy.marcaCond("viento", ev.currentTarget.checked)}
-        /><span>Viento</span></label
-      ><label class="a-check"
-        ><input
+        /><span>Viento</span>
+      </label><label class="a-check">
+        <input
           type="checkbox"
           id="a-humedad"
           checked={hoy.humedad}
           onchange={(ev) => hoy.marcaCond("humedad", ev.currentTarget.checked)}
-        /><span>Humedad</span></label
-      >
+        /><span>Humedad</span>
+      </label>
     </div>
   </fieldset>
   <fieldset class="pick">
     <legend>Dónde vas a estar</legend>
     <div class="opts-r">
       {#each ENTORNOS as [id, n] (id)}
-        <label
-          ><input
+        <label>
+          <input
             type="radio"
             name="a-entorno"
             value={id}
             id={"a-entorno-" + id}
             checked={hoy.entorno === id}
             onchange={() => hoy.eligeEntorno(id)}
-          /><span>{n}</span></label
-        >
+          /><span>{n}</span>
+        </label>
       {/each}
     </div>
   </fieldset>
@@ -211,8 +213,10 @@
     class="a-btn ghost"
     hidden={!hoy.hayIA || aviso !== null}
     disabled={hoy.cargandoIA}
-    onclick={() => (aviso = avisoEnvio(app.ajustes, DATOS_PEDIR_IA))}>Pedir a la IA</button
+    onclick={() => (aviso = avisoEnvio(app.ajustes, DATOS_PEDIR_IA))}
   >
+    Pedir a la IA
+  </button>
 </div>
 {#if aviso !== null}
   <div class="ref-permiso" role="group" aria-label="Permiso para enviar a la IA" bind:this={grupo}>
@@ -235,9 +239,9 @@
   <h2>Como mis referencias</h2>
   <p class="a-msg">
     Monto looks con tu armario inspirados en las fotos de looks que te gustan.
-    <button type="button" class="a-link" onclick={() => verInspiracion("refs")}
-      >Ver o subir referencias</button
-    >
+    <button type="button" class="a-link" onclick={() => verInspiracion("refs")}>
+      Ver o subir referencias
+    </button>
   </p>
   <div class="a-row">
     <button type="button" class="a-btn" onclick={() => hoy.montar(true)}>Looks como mis referencias</button>
@@ -267,9 +271,9 @@
       <h3>{sinOutfit.titulo}</h3>
       <p class="a-msg">{sinOutfit.texto}</p>
       {#if modo !== "ancla"}
-        <button type="button" class="a-btn" onclick={() => verInspiracion("falta")}
-          >Ver prendas que te faltan</button
-        >
+        <button type="button" class="a-btn" onclick={() => verInspiracion("falta")}>
+          Ver prendas que te faltan
+        </button>
       {/if}
     </div>
   {/if}

@@ -204,21 +204,21 @@
 <form class="card a-form" id="a-form" novalidate bind:this={formEl} onsubmit={envia}>
   <h2 id="a-form-t">{titulo}</h2>
   <p class="a-msg">La foto es opcional: sin ella también puedes guardar la prenda.</p>
-  <label class="a-photo"
-    ><input
+  <label class="a-photo">
+    <input
       type="file"
       id="a-file"
       accept="image/*"
       bind:this={archivo}
       onchange={() => eligeFoto(archivo?.files?.[0])}
-    /><span class="a-prev" id="a-prev"
-      >{#if form.previewSrc}<img alt="Foto de la prenda" src={form.previewSrc} /><small
-          >Toca para cambiar la foto</small
-        >{:else}<b>{form.previewTxt || "Hacer o elegir foto"}</b><small
-          >Sobre fondo liso se detecta mejor el color</small
-        >{/if}</span
-    ></label
-  >
+    /><span class="a-prev" id="a-prev">
+      {#if form.previewSrc}<img alt="Foto de la prenda" src={form.previewSrc} /><small>
+          Toca para cambiar la foto
+        </small>{:else}<b>{form.previewTxt || "Hacer o elegir foto"}</b><small>
+          Sobre fondo liso se detecta mejor el color
+        </small>{/if}
+    </span>
+  </label>
   <div class="a-row">
     <button
       type="button"
@@ -229,8 +229,8 @@
       disabled={rellenando}
       onclick={pidePermiso}
     >
-      Rellenar con IA (envía la foto)</button
-    >{#if pidiendo}
+      Rellenar con IA (envía la foto)
+    </button>{#if pidiendo}
       <div class="ref-permiso" role="group" aria-label="Permiso para enviar a la IA">
         <p>{aviso}</p>
         <button type="button" class="a-btn" bind:this={si} onclick={autoIA}>Sí, enviarlo</button>
@@ -238,8 +238,8 @@
       </div>
     {/if}<span class="a-msg" id="a-auto-msg" role="status" aria-live="polite">{form.autoMsg}</span>
   </div>
-  <label class="a-f"
-    ><span>Nombre</span><input
+  <label class="a-f">
+    <span>Nombre</span><input
       type="text"
       id="a-nombre"
       maxlength="60"
@@ -247,28 +247,30 @@
       autocomplete="off"
       bind:this={campoNombre}
       bind:value={form.nombre}
-    /></label
-  >
+    />
+  </label>
   <fieldset class="pick">
     <legend>Categoría</legend>
     <div class="opts-r" id="a-cat"><Opciones nombre="a-cat" items={CATS} bind:valor={form.cat} /></div>
   </fieldset>
-  <label class="a-f"
-    ><span>Tipo</span><input
+  <label class="a-f">
+    <span>Tipo</span><input
       type="text"
       id="a-tipo"
       maxlength="40"
       placeholder="camiseta, vaquero, botas…"
       autocomplete="off"
       bind:value={form.tipo}
-    /></label
-  >
+    />
+  </label>
   <div class="a-f">
     <span>Color principal</span>
     <div class="a-col">
       <input type="color" id="a-color" aria-label="Color principal" bind:value={form.color} /><span
-        id="a-colinfo"><b>{colorInfo.n}</b>{colorInfo.consejo}</span
+        id="a-colinfo"
       >
+        <b>{colorInfo.n}</b>{colorInfo.consejo}
+      </span>
     </div>
   </div>
   <fieldset class="pick">
@@ -300,40 +302,40 @@
     <p class="pick-h">La deduzco sola; cámbiala si no acierto.</p>
     <div class="opts-r" id="a-temporada">
       {#each TEMPORADAS as [id, n] (id)}
-        <label
-          ><input
+        <label>
+          <input
             type="checkbox"
             name="a-temporada"
             value={id}
             id={"a-temporada-" + id}
             checked={temporadaVista.includes(id)}
             onchange={(ev) => alternaTemporada(id, ev)}
-          /><span>{n}</span></label
-        >
+          /><span>{n}</span>
+        </label>
       {/each}
     </div>
   </fieldset>
-  <label class="a-f"
-    ><span>Notas</span><input
+  <label class="a-f">
+    <span>Notas</span><input
       type="text"
       id="a-notas"
       maxlength="120"
       placeholder="Opcional"
       autocomplete="off"
       bind:value={form.notas}
-    /></label
-  >
+    />
+  </label>
   <div class="a-row">
-    <button type="submit" class="a-btn" id="a-save" disabled={guardando}
-      >{form.modo === "compra" ? "Analizar" : "Guardar"}</button
-    ><button type="button" class="a-btn ghost" id="a-cancel" onclick={cancela}>Cancelar</button>
+    <button type="submit" class="a-btn" id="a-save" disabled={guardando}>
+      {form.modo === "compra" ? "Analizar" : "Guardar"}
+    </button><button type="button" class="a-btn ghost" id="a-cancel" onclick={cancela}>Cancelar</button>
   </div>
   <div class="a-row" id="a-edit-row" hidden={!form.editing}>
-    <button type="button" class="a-btn ghost" id="a-retire" onclick={retira}
-      >{form.activa ? "Retirar del armario" : "Volver a activar"}</button
-    ><button type="button" class="a-btn danger" id="a-del" onclick={elimina}
-      >{form.delArmed ? "Pulsa otra vez para eliminar" : "Eliminar"}</button
-    >
+    <button type="button" class="a-btn ghost" id="a-retire" onclick={retira}>
+      {form.activa ? "Retirar del armario" : "Volver a activar"}
+    </button><button type="button" class="a-btn danger" id="a-del" onclick={elimina}>
+      {form.delArmed ? "Pulsa otra vez para eliminar" : "Eliminar"}
+    </button>
   </div>
   <p class="a-msg" id="a-form-msg" role="status" aria-live="polite">{form.msg}</p>
   {#if form.veredicto}

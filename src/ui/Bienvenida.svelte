@@ -230,22 +230,22 @@
       <legend>{p.t}</legend>
       <div class="opts-r varias">
         {#each opcionesVarias(p) as [id, n] (id)}
-          <label
-            ><input
+          <label>
+            <input
               type="checkbox"
               name={"q-" + p.id}
               value={id}
               id={"q-" + p.id + "-" + id}
               checked={varias[p.id].includes(id)}
               onchange={(ev) => marcaVarias(p, ev)}
-            /><span>{n}</span></label
-          >
+            /><span>{n}</span>
+          </label>
         {/each}
       </div>
     </fieldset>
   {:else}
-    <label class="a-f"
-      ><span>{p.t + (p.opc ? " · opcional" : "")}</span>
+    <label class="a-f">
+      <span>{p.t + (p.opc ? " · opcional" : "")}</span>
       {#if p.tipo === "elige"}
         <select id={"q-" + p.id} bind:value={texto[p.id]}>
           <option value="">Elige…</option>
@@ -275,14 +275,9 @@
   <p class="a-msg">
     De frente, con luz natural de día (junto a una ventana), sin filtros y, si puedes, sin maquillaje.
   </p>
-  <label class="foto-in selfie-in" id="b-selfie-in" hidden={marcando} bind:this={selfieIn}
-    ><b>Elegir o hacer selfie</b><input
-      type="file"
-      id="b-selfie"
-      accept="image/*"
-      onchange={eligeSelfie}
-    /></label
-  >
+  <label class="foto-in selfie-in" id="b-selfie-in" hidden={marcando} bind:this={selfieIn}>
+    <b>Elegir o hacer selfie</b><input type="file" id="b-selfie" accept="image/*" onchange={eligeSelfie} />
+  </label>
   <div class="marca" id="b-marca" hidden={!marcando}>
     <p class="marca-t" id="b-marca-t">{textoPaso(paso)}</p>
     <!-- Marcar con el dedo no tiene equivalente de teclado: sin selfie se puede dar venas y joyas. -->
@@ -297,8 +292,10 @@
             class="pto"
             style:left={pt[0] * 100 + "%"}
             style:top={pt[1] * 100 + "%"}
-            style:background={colorCss(m)}><b>{q.n}</b></span
+            style:background={colorCss(m)}
           >
+            <b>{q.n}</b>
+          </span>
         {/if}
       {/each}
     </div>
@@ -316,18 +313,20 @@
         class="a-btn ghost"
         id="b-marca-salta"
         hidden={!pasoActual?.opc}
-        onclick={() => (paso = PASOS.length)}>No hay nada blanco</button
-      ><button type="button" class="a-btn ghost" id="b-marca-otra" onclick={reiniciaMarca}
-        >Volver a marcar</button
-      ><label class="a-btn ghost" style="position: relative"
-        >Cambiar foto<input
+        onclick={() => (paso = PASOS.length)}
+      >
+        No hay nada blanco
+      </button><button type="button" class="a-btn ghost" id="b-marca-otra" onclick={reiniciaMarca}>
+        Volver a marcar
+      </button><label class="a-btn ghost" style="position: relative">
+        Cambiar foto<input
           type="file"
           id="b-selfie2"
           accept="image/*"
           style="position: absolute; inset: 0; opacity: 0"
           onchange={eligeSelfie}
-        /></label
-      >
+        />
+      </label>
     </div>
   </div>
 </div>
@@ -361,8 +360,8 @@
   </p>
   <div class="fotos" id="b-fotos">
     {#each FOTOS_IA as f (f.id)}
-      <label class="foto-in"
-        ><b>{f.t}</b><input type="file" accept="image/*" onchange={(ev) => eligeFotoIA(f.id, f.t, ev)} />
+      <label class="foto-in">
+        <b>{f.t}</b><input type="file" accept="image/*" onchange={(ev) => eligeFotoIA(f.id, f.t, ev)} />
         {#if previas[f.id]}<img alt={f.t} src={previas[f.id]} />{/if}
       </label>
     {/each}
@@ -372,19 +371,21 @@
       {@render pregunta(p)}
     {/each}
   </div>
-  <label class="a-check"
-    ><input type="checkbox" id="b-acepto" bind:checked={acepto} />
-    <span>Acepto enviar mis fotos y respuestas a la IA para hacer el análisis</span></label
-  >
+  <label class="a-check">
+    <input type="checkbox" id="b-acepto" bind:checked={acepto} />
+    <span>Acepto enviar mis fotos y respuestas a la IA para hacer el análisis</span>
+  </label>
   <div class="a-row">
-    <button type="button" class="a-btn" id="b-analiza-ia" disabled={ocupado} onclick={analizaIA}
-      >Hacer el análisis con IA</button
-    >
+    <button type="button" class="a-btn" id="b-analiza-ia" disabled={ocupado} onclick={analizaIA}>
+      Hacer el análisis con IA
+    </button>
   </div>
   <div class="progreso" id="b-prog" hidden={!ocupado}>
     <span class="a-msg" id="b-prog-t" role="status" aria-live="polite">{progreso || "Analizando…"}</span><span
-      class="barra"><i></i></span
+      class="barra"
     >
+      <i></i>
+    </span>
   </div>
   <p class="a-msg" id="b-msg-ia" role="alert">{msgIA}</p>
 </details>
@@ -394,29 +395,29 @@
   <p class="a-msg">
     Si ya te han hecho un análisis de color, elige tu estación y tu tipo de cuerpo y empiezo con eso.
   </p>
-  <label class="a-f"
-    ><span>Estación de color</span><select id="m-estacion" bind:value={estacion}>
+  <label class="a-f">
+    <span>Estación de color</span><select id="m-estacion" bind:value={estacion}>
       {#each estaciones as e (e.id)}
         <option value={e.id}>{e.n}</option>
       {/each}
-    </select></label
-  >
-  <label class="a-f"
-    ><span>Tipo de cuerpo (Kibbe)</span><select id="m-cuerpo" bind:value={cuerpo}>
+    </select>
+  </label>
+  <label class="a-f">
+    <span>Tipo de cuerpo (Kibbe)</span><select id="m-cuerpo" bind:value={cuerpo}>
       {#each cuerpos as c (c.id)}
         <option value={c.id}>{c.n}</option>
       {/each}
-    </select></label
-  >
-  <label class="a-f"
-    ><span>Nombre de tu estética (opcional)</span><input
+    </select>
+  </label>
+  <label class="a-f">
+    <span>Nombre de tu estética (opcional)</span><input
       type="text"
       id="m-estetica"
       maxlength="60"
       placeholder="Por ejemplo: romántica vintage"
       bind:value={estetica}
-    /></label
-  >
+    />
+  </label>
   <div class="a-row">
     <button type="button" class="a-btn ghost" id="m-crear" onclick={creaManual}>Crear mi perfil</button>
   </div>
@@ -424,13 +425,13 @@
 
 <div class="card paso">
   <p class="a-msg">¿Ya tienes una copia de seguridad?</p>
-  <label class="a-btn ghost" style="position: relative; justify-self: start"
-    >Importar copia<input
+  <label class="a-btn ghost" style="position: relative; justify-self: start">
+    Importar copia<input
       type="file"
       id="b-importa"
       accept="application/json,.json"
       style="position: absolute; inset: 0; opacity: 0"
       onchange={(ev) => importaArchivo(ev.currentTarget, (t: string) => (msg = t))}
-    /></label
-  >
+    />
+  </label>
 </div>

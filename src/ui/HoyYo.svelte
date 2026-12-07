@@ -74,9 +74,9 @@
     {/each}
   </div>
   <div class="a-row a-yo-bar">
-    <button type="button" class="a-btn" disabled={!n} onclick={() => hoy.juzgaYo()}
-      >{n ? "¿Pega? (" + n + (n === 1 ? " prenda)" : " prendas)") : "¿Pega?"}</button
-    >
+    <button type="button" class="a-btn" disabled={!n} onclick={() => hoy.juzgaYo()}>
+      {n ? "¿Pega? (" + n + (n === 1 ? " prenda)" : " prendas)") : "¿Pega?"}
+    </button>
     <button type="button" class="a-btn ghost" onclick={() => hoy.empiezaYo()}>Empezar de nuevo</button>
   </div>
 </div>
@@ -109,9 +109,9 @@
           {#if m}
             <div class="a-row">
               <p class="a-msg">{textoMejora(m)}</p>
-              <button type="button" class="a-btn ghost" onclick={() => hoy.pruebaCambio(m.ids)}
-                >{m.cambios.length > 1 ? "Probar los cambios" : "Probar el cambio"}</button
-              >
+              <button type="button" class="a-btn ghost" onclick={() => hoy.pruebaCambio(m.ids)}>
+                {m.cambios.length > 1 ? "Probar los cambios" : "Probar el cambio"}
+              </button>
             </div>
           {/if}
         </div>

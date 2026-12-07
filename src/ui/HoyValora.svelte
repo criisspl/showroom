@@ -66,8 +66,10 @@
       class="a-btn ghost"
       aria-pressed={voto === "si"}
       disabled={guardando}
-      onclick={() => guarda("si", [], [], "")}>Sí</button
+      onclick={() => guarda("si", [], [], "")}
     >
+      Sí
+    </button>
     <button
       type="button"
       class="a-btn ghost"
@@ -76,8 +78,10 @@
       onclick={() => {
         abierto = !abierto;
         mensaje = "";
-      }}>No</button
+      }}
     >
+      No
+    </button>
     <span class="a-msg" role="status" aria-live="polite">{texto}</span>
   </div>
   <div class="a-rate-p" hidden={!abierto}>
@@ -109,8 +113,9 @@
         class="a-btn"
         disabled={guardando}
         onclick={() => guarda("no", motivos.slice(), fallan.slice(), nota.trim().slice(0, 140))}
-        >Enviar</button
       >
+        Enviar
+      </button>
     </div>
   </div>
 </div>
