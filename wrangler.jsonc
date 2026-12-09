@@ -8,10 +8,13 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/.well-known/assetlinks.json"]
   },
   // Máximo 8 peticiones a la IA por minuto y por persona
   "ratelimits": [{ "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }],
+  // TWA_PAQUETE y TWA_HUELLAS (app de Google Play) se ponen en el panel de Cloudflare como texto;
+  // keep_vars evita que cada despliegue las borre.
+  "keep_vars": true,
   "vars": {
     // Proveedor principal: Groq (plan gratuito, modelo con visión)
     "IA_URL": "https://api.groq.com/openai/v1/chat/completions",

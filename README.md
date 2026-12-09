@@ -81,6 +81,8 @@ La app trae su propio servidor intermediario (`worker/`, en Cloudflare Workers).
 
 Sin `IA_CLAVE`, la app funciona igual; solo se desactiva la IA integrada.
 
+¿También en Google Play? Se empaqueta como TWA, sin código Android en el repo: mira [docs/android.md](docs/android.md). La política de privacidad está en `/privacidad.html`.
+
 ## Desarrollo
 
 Necesitas Node 20 o posterior.

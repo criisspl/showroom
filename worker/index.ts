@@ -6,6 +6,7 @@
 // Variables (wrangler.jsonc → "vars") y secretos (wrangler secret put):
 //   IA_URL, IA_MODELO, IA_CLAVE (secreto)          → proveedor principal
 //   IA2_URL, IA2_MODELO, IA2_CLAVE (secreto, opc.)  → reserva si el principal está saturado
+//   TWA_PAQUETE, TWA_HUELLAS (texto, en el panel)   → app de Google Play (/.well-known/assetlinks.json)
 
 import { valida, cuerpoPara, MAX_BYTES, type Entrada } from "./valida.ts";
 
@@ -18,6 +19,8 @@ export interface Env {
   IA2_URL?: string;
   IA2_MODELO?: string;
   IA2_CLAVE?: string;
+  TWA_PAQUETE?: string;
+  TWA_HUELLAS?: string;
 }
 interface Proveedor {
   url: string;
@@ -35,6 +38,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/ia") return ia(request, env, url);
+    if (url.pathname === "/.well-known/assetlinks.json") return assetlinks(env);
     if (url.pathname.startsWith("/api/")) return json({ error: "no-existe" }, 404);
     return env.ASSETS.fetch(request);
   }
@@ -126,6 +130,32 @@ async function ia(request: Request, env: Env, url: URL): Promise<Response> {
       429
     );
   return json({ error: "caida", mensaje: "La IA no responde ahora mismo. Prueba en un rato." }, 502);
+}
+
+// Digital Asset Links: le dice a Android que la app de Google Play y esta web son de la misma dueña,
+// para que la app abra la web a pantalla completa, sin barra del navegador.
+// El paquete y las huellas SHA-256 (separadas por comas: la de subida y la de firma de Google Play) son
+// públicos, pero se ponen en el panel de Cloudflare para no tocar el código cuando Play dé las huellas.
+const PAQUETE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/i;
+const HUELLA = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/;
+
+export function assetlinks(env: Pick<Env, "TWA_PAQUETE" | "TWA_HUELLAS">): Response {
+  const paquete = (env.TWA_PAQUETE || "").trim();
+  const huellas = (env.TWA_HUELLAS || "")
+    .split(",")
+    .map((h) => h.trim().toUpperCase())
+    .filter(Boolean);
+  if (!PAQUETE.test(paquete) || !huellas.length || !huellas.every((h) => HUELLA.test(h)))
+    return json({ error: "no-existe" }, 404);
+  const cuerpo = [
+    {
+      relation: ["delegate_permission/common.handle_all_urls"],
+      target: { namespace: "android_app", package_name: paquete, sha256_cert_fingerprints: huellas }
+    }
+  ];
+  return new Response(JSON.stringify(cuerpo), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600" }
+  });
 }
 
 function esMismoOrigen(request: Request, url: URL): boolean {
