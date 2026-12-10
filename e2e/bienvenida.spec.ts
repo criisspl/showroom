@@ -53,3 +53,14 @@ test("tras la bienvenida sale la configuración inicial con lo sugerido y se pue
   await config.getByRole("button", { name: "Guardar y continuar" }).click();
   await expect(page.locator("#tab-analisis")).toContainText("Estación");
 });
+
+test("«Probar con un armario de ejemplo» carga prendas inventadas y avisa de que son de ejemplo", async ({
+  page
+}) => {
+  await abre(page);
+  await page.getByRole("button", { name: "Probar con un armario de ejemplo" }).click();
+  await expect(page.getByRole("navigation", { name: "Secciones" })).toBeVisible();
+  await expect(page.getByText("armario de ejemplo inventado")).toBeVisible();
+  await pestana(page, "Armario");
+  await expect(page.locator("#tab-armario")).toContainText("Blusa");
+});

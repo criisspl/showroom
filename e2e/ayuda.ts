@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 /** Armario de prueba: perfil Verano Suave / Clásico Suave y 11 prendas inventadas. */
-export const COPIA = "e2e/datos/armario-prueba.json";
+export const COPIA = "src/data/armario-ejemplo.json";
 
 /** Fija la fecha (martes de primavera) para que la ocasión y el tiempo por defecto no cambien según el día. */
 export async function abre(page: Page) {

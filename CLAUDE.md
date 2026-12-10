@@ -10,7 +10,7 @@ Solo lo propio de este repo; las reglas generales y las skills (`/preparar-pr`, 
 - Imports con extensión `.ts` explícita (`allowImportingTsExtensions`). Tipos del dominio en `src/lib/tipos.ts`.
 - Backend: Cloudflare Worker (`worker/`) que solo hace de intermediario con la IA; config en `wrangler.jsonc`.
 - Datos: IndexedDB en el navegador es la fuente de verdad (`src/lib/store.ts`); copia en la nube opcional y cifrada en el dispositivo (ver `docs/adr/0001-local-first-copia-cifrada.md`).
-- Tests: Vitest + `node:assert/strict`, con `fake-indexeddb` para el store. E2E: Playwright en `e2e/`, contra la app compilada; el armario de prueba (`e2e/datos/`) es inventado.
+- Tests: Vitest + `node:assert/strict`, con `fake-indexeddb` para el store. E2E: Playwright en `e2e/`, contra la app compilada; el armario de ejemplo (`src/data/armario-ejemplo.json`, también usado por el botón de la bienvenida) es inventado.
 
 | Qué            | Comando                                  |
 | -------------- | ---------------------------------------- |
