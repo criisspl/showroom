@@ -37,8 +37,15 @@ export async function importaArchivo(input, dice) {
 
 /** Carga el armario de ejemplo (inventado, va dentro de la app): nada se sube ni se pide a la IA. */
 export async function cargaEjemplo(dice) {
-  dice("Cargando el armario de ejemplo…");
   try {
+    // A la bienvenida también se llega con datos (Rehacer, Análisis): importar reemplazaría lo real.
+    if (app.perfil || (await app.store.todos("prendas")).length) {
+      dice(
+        "Ya tienes datos guardados y el ejemplo los sustituiría. Si quieres probarlo, bórralos antes en Ajustes."
+      );
+      return;
+    }
+    dice("Cargando el armario de ejemplo…");
     const { default: ejemplo } = await import("../data/armario-ejemplo.json");
     await importaDatos(structuredClone(ejemplo));
     dice("");

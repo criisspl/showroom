@@ -15,6 +15,8 @@ test("el armario de ejemplo se importa en un almacén vacío con perfil y prenda
 
 test("el armario de ejemplo no lleva fotos ni claves y pesa poco", () => {
   assert.deepEqual(ejemplo.fotos, {});
+  // Va dentro del bundle: solo el perfil, nunca ajustes ni config con claves
+  assert.deepEqual(Object.keys(ejemplo.kv), ["perfil"]);
   assert.ok(JSON.stringify(ejemplo).length < 100_000);
   assert.ok(!JSON.stringify(ejemplo).includes("data:image"));
 });

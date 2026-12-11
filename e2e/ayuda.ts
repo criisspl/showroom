@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
-/** Armario de prueba: perfil Verano Suave / Clásico Suave y 11 prendas inventadas. */
+/** Armario de prueba: perfil Verano Suave / Clásico Suave y 11 prendas inventadas. Es también el ejemplo
+ * del botón de la bienvenida: si lo cambias para la app, revisa los e2e que dependen de estos datos. */
 export const COPIA = "src/data/armario-ejemplo.json";
 
 /** Fija la fecha (martes de primavera) para que la ocasión y el tiempo por defecto no cambien según el día. */
