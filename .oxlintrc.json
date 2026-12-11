@@ -1,10 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "env": {
-    "builtin": true,
-    "browser": true,
-    "node": true,
-    "serviceworker": true
+    "builtin": true
   },
   "ignorePatterns": ["dist/", ".wrangler/", "coverage/", "test-results/", "playwright-report/"],
   "rules": {
@@ -149,20 +146,16 @@
       "files": ["test/**/*.js", "*.config.js"],
       "env": {
         "node": true
+      },
+      "globals": {
+        "indexedDB": "readonly"
       }
     },
     {
-      "files": ["**/*.ts", "**/*.svelte"],
+      "files": ["**/*.js"],
       "rules": {
-        "no-unused-vars": [
-          "error",
-          {
-            "argsIgnorePattern": "^_",
-            "caughtErrors": "none"
-          }
-        ]
-      },
-      "plugins": ["typescript"]
+        "no-undef": "error"
+      }
     }
   ]
 }
