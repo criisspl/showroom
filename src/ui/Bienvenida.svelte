@@ -26,7 +26,7 @@
     zonaDe
   } from "../lib/bienvenida.ts";
   import { ver, falla } from "./comun.js";
-  import { importaArchivo } from "./importa.js";
+  import { importaArchivo, cargaEjemplo } from "./importa.js";
   import { protegeDatos, consejoIOS } from "./instala.js";
   import { peticionIA } from "./abreIA.svelte.ts";
 
@@ -422,6 +422,19 @@
     <button type="button" class="a-btn ghost" id="m-crear" onclick={creaManual}>Crear mi perfil</button>
   </div>
 </details>
+
+<div class="card paso">
+  <p class="a-msg">¿Solo quieres ver cómo funciona? Carga un armario inventado, sin subir nada.</p>
+  <button
+    type="button"
+    class="a-btn ghost"
+    id="b-ejemplo"
+    style="justify-self: start"
+    onclick={() => cargaEjemplo((t: string) => (msg = t))}
+  >
+    Probar con un armario de ejemplo
+  </button>
+</div>
 
 <div class="card paso">
   <p class="a-msg">¿Ya tienes una copia de seguridad?</p>
