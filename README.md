@@ -94,8 +94,8 @@ npm run dev:api    # la web + el servidor de la IA en local (pon IA_CLAVE en .de
 npm test           # pruebas unitarias con Vitest (motor, color, análisis local y servidor)
 npm run e2e        # pruebas de punta a punta con Playwright (la app compilada, en Chromium de móvil)
 npm run typecheck  # comprueba los tipos (TypeScript estricto)
-npm run lint       # ESLint
-npm run format     # Prettier
+npm run lint       # oxlint (.ts/.js) + ESLint (.svelte)
+npm run format     # oxfmt
 npm run build      # genera dist/
 npm run deploy     # publica en Cloudflare desde tu ordenador
 ```

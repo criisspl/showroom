@@ -74,7 +74,8 @@ test("sirve la web fuera de /api", async () => {
 
 test("añade la clave del servidor y devuelve la respuesta", async () => {
   let visto:
-    { url: string; init: RequestInit & { headers: Record<string, string>; body: string } } | undefined;
+    | { url: string; init: RequestInit & { headers: Record<string, string>; body: string } }
+    | undefined;
   globalThis.fetch = (async (
     url: string,
     init: RequestInit & { headers: Record<string, string>; body: string }
