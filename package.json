@@ -12,7 +12,7 @@
     "test": "vitest run",
     "deploy": "vite build && wrangler deploy",
     "test:coverage": "vitest run --coverage",
-    "lint": "oxlint && eslint \"src/**/*.svelte\" \"src/**/*.svelte.ts\"",
+    "lint": "oxlint --deny-warnings && eslint .",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "prepare": "husky",

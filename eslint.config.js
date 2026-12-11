@@ -5,7 +5,18 @@ import svelte from "eslint-plugin-svelte";
 
 export default [
   // Solo para .svelte y .svelte.ts: el resto lo revisa oxlint (.oxlintrc.json)
-  { ignores: ["dist/", ".wrangler/", "coverage/", "test-results/", "playwright-report/"] },
+  {
+    ignores: [
+      "dist/",
+      ".wrangler/",
+      "coverage/",
+      "test-results/",
+      "playwright-report/",
+      "**/*.js",
+      "**/*.ts",
+      "!**/*.svelte.ts"
+    ]
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended.map((c) => ({ ...c, files: ["**/*.ts", "**/*.svelte"] })),
   ...svelte.configs.recommended,
