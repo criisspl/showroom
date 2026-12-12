@@ -23,5 +23,16 @@
     "IA2_URL": "https://api.mistral.ai/v1/chat/completions",
     "IA2_MODELO": "mistral-small-latest"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Vistas previas de cada PR (`wrangler preview` en Cloudflare): mismas URLs públicas de la IA y un límite
+  // de peticiones aparte, para que una preview no gaste el cupo de producción. Sin secretos, la IA queda desactivada.
+  "previews": {
+    "vars": {
+      "IA_URL": "https://api.groq.com/openai/v1/chat/completions",
+      "IA_MODELO": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "IA2_URL": "https://api.mistral.ai/v1/chat/completions",
+      "IA2_MODELO": "mistral-small-latest"
+    },
+    "ratelimits": [{ "name": "LIMITE", "namespace_id": "1002", "simple": { "limit": 8, "period": 60 } }]
+  }
 }
