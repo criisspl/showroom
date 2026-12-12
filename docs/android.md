@@ -15,7 +15,7 @@ Armario es una PWA. Para Google Play se empaqueta tal cual como **Trusted Web Ac
 
 **Opción fácil: [PWABuilder](https://www.pwabuilder.com)**
 
-1. Pega la URL de producción (`https://armario.<subdominio>.workers.dev`) y pulsa _Start_.
+1. Pega la URL de producción (`https://showroom.<subdominio>.workers.dev`) y pulsa _Start_.
 2. _Package for stores_ → _Android_ → _Generate Package_.
 3. Revisa: _Package ID_ (será `TWA_PAQUETE`; no se puede cambiar después), nombre de la app, versión `1` / `1.0.0`. _Signing key_: _Create new_.
 4. Descarga el zip. Dentro vienen el `.aab` (para Play), un `.apk` (para probar en tu móvil), el `signing.keystore` con su `signing-key-info.txt` y un `assetlinks.json` con la huella de la clave de subida.
@@ -24,7 +24,7 @@ Armario es una PWA. Para Google Play se empaqueta tal cual como **Trusted Web Ac
 **Opción por terminal: [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap)** (necesita JDK y Android SDK; los instala él)
 
 ```bash
-npx @bubblewrap/cli init --manifest https://armario.<subdominio>.workers.dev/manifest.webmanifest
+npx @bubblewrap/cli init --manifest https://showroom.<subdominio>.workers.dev/manifest.webmanifest
 npx @bubblewrap/cli build      # genera app-release-bundle.aab y app-release-signed.apk
 npx @bubblewrap/cli fingerprint list
 ```
@@ -35,7 +35,7 @@ Hazlo en una carpeta fuera del repo.
 
 Tras poner las variables en Cloudflare:
 
-- Abre `https://armario.<subdominio>.workers.dev/.well-known/assetlinks.json`: tiene que salir el paquete y las dos huellas.
+- Abre `https://showroom.<subdominio>.workers.dev/.well-known/assetlinks.json`: tiene que salir el paquete y las dos huellas.
 - Valídalo con la [herramienta de Google](https://developers.google.com/digital-asset-links/tools/generator).
 - Si la app abierta desde el móvil muestra una barra con la URL arriba, falta una huella o no coincide.
 
