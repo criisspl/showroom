@@ -78,7 +78,10 @@ test("cajaRecorte descarta cajas que no valen y añade margen a las buenas", () 
 });
 
 test("resultadoFoto recorta textos y listas", () => {
-  const r = resultadoFoto({ resumen: "x".repeat(400), bien: new Array(9).fill("ok"), mejorar: "no" }, ["p1"]);
+  const r = resultadoFoto(
+    { resumen: "x".repeat(400), bien: Array.from({ length: 9 }, () => "ok"), mejorar: "no" },
+    ["p1"]
+  );
   assert.equal(r.resumen.length, 240);
   assert.equal(r.bien.length, 5);
   assert.deepEqual(r.mejorar, []);
