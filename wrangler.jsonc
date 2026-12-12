@@ -24,7 +24,8 @@
     "IA2_MODELO": "mistral-small-latest"
   },
   "observability": { "enabled": true },
-  // Vistas previas de cada PR (`wrangler preview` en Cloudflare). No heredan los secretos de producción
-  // ni lo de arriba: sin IA_CLAVE la IA devuelve 503 y el resto de la app funciona, así que no hace falta nada más.
+  // Vistas previas de cada PR (`wrangler preview` en Cloudflare). No reciben los secretos de producción:
+  // sin IA_CLAVE, /api/ia devuelve 503 y el resto de la app funciona. Si algún día se da a las previews
+  // una IA_CLAVE, añade aquí su propio `ratelimits` (LIMITE es opcional y sin él no hay límite).
   "previews": {}
 }
