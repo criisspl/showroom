@@ -2,7 +2,7 @@
 // La clave NO va aquí: se guarda como secreto (IA_CLAVE) en el panel de Cloudflare.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "armario",
+  "name": "showroom",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
   "assets": {
