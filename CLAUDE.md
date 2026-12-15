@@ -6,7 +6,7 @@ Solo lo propio de este repo; las reglas generales y las skills (`/preparar-pr`, 
 
 - TypeScript estricto en `src/lib/`, `src/data/` y `worker/`. Vite, Node 22.
 - Interfaz pasando de JS a Svelte 5 pantalla a pantalla: las nuevas son `src/ui/<Pantalla>.svelte` (solo runas, `lang="ts"`) y su lógica va a `src/lib/<pantalla>.ts` con tests. Mientras convivan, el estado del motor no es reactivo: main.js avisa con `repinta()` y `src/ui/puente.svelte.ts` hace que las pantallas Svelte se recalculen.
-- TypeScript fijado en 6.0: typescript-eslint todavía no admite la 7. ESLint revisa también los `.ts`.
+- Lint: oxlint revisa `.ts`, `.js` y el `<script>` de los `.svelte`, y falla también con avisos. ESLint revisa solo `.svelte` y `.svelte.ts` (el alcance está en `eslint.config.js`): las reglas de Svelte no existen en oxlint y oxlint no ve el template, así que las variables sin usar de los `.svelte` las detecta ESLint. TypeScript fijado en 6.0: typescript-eslint todavía no admite la 7. Formato con oxfmt.
 - Imports con extensión `.ts` explícita (`allowImportingTsExtensions`). Tipos del dominio en `src/lib/tipos.ts`.
 - Backend: Cloudflare Worker (`worker/`) que solo hace de intermediario con la IA; config en `wrangler.jsonc`.
 - Datos: IndexedDB en el navegador es la fuente de verdad (`src/lib/store.ts`); copia en la nube opcional y cifrada en el dispositivo (ver `docs/adr/0001-local-first-copia-cifrada.md`).

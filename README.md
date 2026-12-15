@@ -73,11 +73,11 @@ La app trae su propio servidor intermediario (`worker/`, en Cloudflare Workers).
 ## Publicarla (gratis) en Cloudflare
 
 1. Crea una cuenta gratuita en [Cloudflare](https://dash.cloudflare.com/sign-up).
-2. Ve a **Workers & Pages → Create → Import a repository**, conecta GitHub y elige este repo. Llama al proyecto `armario` (igual que `name` en `wrangler.jsonc`) y deja los valores por defecto: _Build command_ `npm run build` y _Deploy command_ `npx wrangler deploy`.
+2. Ve a **Workers & Pages → Create → Import a repository**, conecta GitHub y elige este repo. Llama al proyecto `showroom` (igual que `name` en `wrangler.jsonc`) y deja los valores por defecto: _Build command_ `npm run build` y _Deploy command_ `npx wrangler deploy`.
 3. Crea una clave gratuita en [Groq](https://console.groq.com/keys).
 4. En el Worker, ve a **Settings → Variables and Secrets → Add**, elige el tipo **Secret**, ponle el nombre `IA_CLAVE` y pega la clave.
    - Opcional: añade también `IA2_CLAVE` con una clave de Mistral como reserva.
-5. Listo: la app queda en `https://armario.<tu-subdominio>.workers.dev`. Cada push a `main` la vuelve a publicar.
+5. Listo: la app queda en `https://showroom.<tu-subdominio>.workers.dev`. Cada push a `main` la vuelve a publicar.
 
 Sin `IA_CLAVE`, la app funciona igual; solo se desactiva la IA integrada.
 
@@ -94,8 +94,8 @@ npm run dev:api    # la web + el servidor de la IA en local (pon IA_CLAVE en .de
 npm test           # pruebas unitarias con Vitest (motor, color, análisis local y servidor)
 npm run e2e        # pruebas de punta a punta con Playwright (la app compilada, en Chromium de móvil)
 npm run typecheck  # comprueba los tipos (TypeScript estricto)
-npm run lint       # ESLint
-npm run format     # Prettier
+npm run lint       # oxlint (.ts/.js) + ESLint (.svelte)
+npm run format     # oxfmt
 npm run build      # genera dist/
 npm run deploy     # publica en Cloudflare desde tu ordenador
 ```

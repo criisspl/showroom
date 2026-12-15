@@ -45,7 +45,7 @@ test("ida y vuelta de binario", async () => {
 test("el formato empieza por ARM y la versión 1", async () => {
   const clave = await generaClaveDatos();
   const bytes = await cifra("hola", clave);
-  assert.deepEqual([...bytes.slice(0, 4)], [0x41, 0x52, 0x4d, 1]);
+  assert.deepEqual(Array.from(bytes.slice(0, 4)), [0x41, 0x52, 0x4d, 1]);
   // cabecera 4 + IV 12 + texto 4 + etiqueta 16
   assert.equal(bytes.length, 4 + 12 + 4 + 16);
 });

@@ -1,5 +1,0 @@
-{
-  "printWidth": 110,
-  "trailingComma": "none",
-  "plugins": ["prettier-plugin-svelte"]
-}

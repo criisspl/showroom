@@ -550,7 +550,7 @@ export function transicion(oca: ReturnType<typeof ocaDe>): string | null {
   const a = oca.multi[0],
     b = oca.multi[oca.multi.length - 1];
   let t = "De " + a.n.toLowerCase() + " a " + b.n.toLowerCase() + ": ";
-  if (/^oficina/.test(a.id) && /cita|noche|finde|concierto|diario/.test(b.id))
+  if (a.id.startsWith("oficina") && /cita|noche|finde|concierto|diario/.test(b.id))
     t +=
       "suelta el pelo, desabrocha un botón o saca la blusa, y lleva en el bolso unos pendientes o un labial más vivo.";
   else if (/evento|cita|noche/.test(a.id))

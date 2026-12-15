@@ -46,7 +46,7 @@ test("la ocasión elige el look de día o el de noche del perfil", () => {
 test("ropa llamativa: ojos neutros y repetir el tono en labios o mejillas", () => {
   const r = maquillajeDeLook(perfil, [blusa("#B03A2E"), pantalon("#3B2F2F")], "diario");
   assert.ok(r);
-  assert.ok(r.filas.some(([e, t]) => e === "Ojos" && /^Neutros/.test(t)));
+  assert.ok(r.filas.some(([e, t]) => e === "Ojos" && t.startsWith("Neutros")));
   assert.ok(r.notas.some((n) => /nunca en los ojos/.test(n)));
 });
 

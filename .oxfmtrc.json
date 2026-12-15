@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 110,
+  "trailingComma": "none",
+  "sortPackageJson": false,
+  "svelte": {},
+  "ignorePatterns": [
+    "dist/",
+    "coverage/",
+    "test-results/",
+    "playwright-report/",
+    ".wrangler/",
+    "package-lock.json",
+    "public/icons/",
+    ".claude/"
+  ]
+}

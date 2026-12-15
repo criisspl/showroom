@@ -2,7 +2,7 @@
 // La clave NO va aquí: se guarda como secreto (IA_CLAVE) en el panel de Cloudflare.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "armario",
+  "name": "showroom",
   "main": "worker/index.ts",
   "compatibility_date": "2026-10-01",
   "assets": {
@@ -23,5 +23,9 @@
     "IA2_URL": "https://api.mistral.ai/v1/chat/completions",
     "IA2_MODELO": "mistral-small-latest"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Vistas previas de cada PR (`wrangler preview` en Cloudflare). No reciben los secretos de producción:
+  // sin IA_CLAVE, /api/ia devuelve 503 y el resto de la app funciona. Si algún día se da a las previews
+  // una IA_CLAVE, añade aquí su propio `ratelimits` (LIMITE es opcional y sin él no hay límite).
+  "previews": {}
 }
