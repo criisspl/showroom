@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { abre, pestana } from "./ayuda.ts";
+import { abre, abreConArmario, pestana } from "./ayuda.ts";
 
 test("crea el perfil a mano y lo recuerda al volver", async ({ page }) => {
   await abre(page);
@@ -52,4 +52,24 @@ test("tras la bienvenida sale la configuración inicial con lo sugerido y se pue
   await config.getByLabel("Contraseña de tu clave").fill("contraseña-larga");
   await config.getByRole("button", { name: "Guardar y continuar" }).click();
   await expect(page.locator("#tab-analisis")).toContainText("Estación");
+});
+
+test("«Probar con un armario de ejemplo» carga prendas inventadas y avisa de que son de ejemplo", async ({
+  page
+}) => {
+  await abre(page);
+  await page.getByRole("button", { name: "Probar con un armario de ejemplo" }).click();
+  await expect(page.getByRole("navigation", { name: "Secciones" })).toBeVisible();
+  await expect(page.getByText("armario de ejemplo inventado")).toBeVisible();
+  await pestana(page, "Armario");
+  await expect(page.locator("#tab-armario")).toContainText("Blusa");
+});
+
+test("con datos guardados, el armario de ejemplo no sustituye lo que hay", async ({ page }) => {
+  await abreConArmario(page);
+  await pestana(page, "Análisis");
+  await page.getByRole("button", { name: "Rehacer mi análisis" }).click();
+  await page.getByRole("button", { name: "Probar con un armario de ejemplo" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Ya tienes datos guardados" })).toBeVisible();
+  await expect(page.getByText("armario de ejemplo inventado")).toBeHidden();
 });
